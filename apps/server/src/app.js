@@ -6,6 +6,7 @@ const notFound = require("./middlewares/notFound.middleware");
 const errorHandler = require("./middlewares/error.middleware");
 const ApiResponse = require("./common/responses/apiResponse");
 const authRoutes = require("./modules/auth");
+const authenticate = require("./middlewares/auth.middleware");
 
 const app = express();
 
@@ -21,6 +22,13 @@ app.get("/api/v1/health", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.get("/api/v1/profile", authenticate, (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Protected route accessed successfully",
+        data: req.user,
+    });
+});
 app.use(notFound);
 app.use(errorHandler);
 
