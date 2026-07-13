@@ -5,6 +5,7 @@ const morgan = require("morgan");
 const notFound = require("./middlewares/notFound.middleware");
 const errorHandler = require("./middlewares/error.middleware");
 const ApiResponse = require("./common/responses/apiResponse");
+const authRoutes = require("./modules/auth");
 
 const app = express();
 
@@ -19,7 +20,7 @@ app.get("/api/v1/health", (req, res) => {
     .json(new ApiResponse(true, "Expense Management API is running"));
 });
 
-
+app.use("/api/v1/auth", authRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
