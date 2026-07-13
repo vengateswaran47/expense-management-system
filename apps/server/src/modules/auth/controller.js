@@ -1,4 +1,4 @@
-const { registerUser } = require("./service");
+const { registerUser, loginUser } = require("./service");
 const ApiResponse = require("../../common/responses/apiResponse");
 
 const register = async (req, res, next) => {
@@ -13,6 +13,21 @@ const register = async (req, res, next) => {
     }
 };
 
+const login = async (req, res, next) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await loginUser(email, password);
+
+        res.status(200).json(
+            new ApiResponse(true, "Login successful", user)
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     register,
+    login,
 };
