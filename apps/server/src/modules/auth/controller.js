@@ -27,7 +27,18 @@ const login = async (req, res, next) => {
     }
 };
 
+const getProfile = async (req, res, next) => {
+    try {
+        res.status(200).json(
+            new ApiResponse(true, "Profile fetched successfully", req.user)
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     register,
     login,
+    getProfile,
 };
