@@ -2,6 +2,9 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
+const notFound = require("./middlewares/notFound.middleware");
+const errorHandler = require("./middlewares/error.middleware");
+const ApiResponse = require("./common/responses/apiResponse");
 
 const app = express();
 
@@ -11,10 +14,13 @@ app.use(helmet());
 app.use(morgan("dev"));
 
 app.get("/api/v1/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Expense Management API is running",
-    });
+   res
+    .status(200)
+    .json(new ApiResponse(true, "Expense Management API is running"));
 });
+
+
+app.use(notFound);
+app.use(errorHandler);
 
 module.exports = app;

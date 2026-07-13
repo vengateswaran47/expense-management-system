@@ -1,0 +1,10 @@
+express 
+mongoose 
+dotenv 
+cors 
+helmet 
+morgan
+bcrypt 
+jsonwebtoken 
+cookie-parser 
+multer
