@@ -45,8 +45,17 @@ const deleteExpense = async (expenseId, employeeId) => {
     await expense.deleteOne();
 };
 
+const getMyExpenses = async (employeeId) => {
+    const expenses = await Expense.find({
+        employee: employeeId,
+    }).sort({ createdAt: -1 });
+
+    return expenses;
+};
+
 module.exports = {
     createExpense,
     updateExpense,
     deleteExpense,
+    getMyExpenses,
 };
