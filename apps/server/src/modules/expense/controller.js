@@ -1,5 +1,9 @@
 const ApiResponse = require("../../common/responses/apiResponse");
-const { createExpense, updateExpense } = require("./service");
+const {
+    createExpense,
+    updateExpense,
+    deleteExpense,
+} = require("./service");
 
 const {
     createExpenseSchema,
@@ -60,8 +64,27 @@ const update = async (req, res, next) => {
         next(error);
     }
 };
+const remove = async (req, res, next) => {
+    try {
+        await deleteExpense(
+            req.params.expenseId,
+            req.user.userId
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Expense deleted successfully",
+                null
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 
 module.exports = {
     create,
     update,
+    remove,
 };
