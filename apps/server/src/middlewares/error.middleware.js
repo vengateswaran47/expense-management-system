@@ -1,8 +1,14 @@
+const ApiResponse = require("../common/responses/apiResponse");
+
 const errorHandler = (err, req, res, next) => {
-    res.status(err.statusCode || 500).json({
-        success: false,
-        message: err.message || "Internal Server Error",
-    });
+    const statusCode = err.statusCode || 500;
+
+    res.status(statusCode).json(
+        new ApiResponse(
+            false,
+            err.message || "Internal Server Error"
+        )
+    );
 };
 
 module.exports = errorHandler;

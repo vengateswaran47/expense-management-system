@@ -1,6 +1,7 @@
 const bcrypt = require("bcrypt");
 const User = require("./model");
 const jwt = require("jsonwebtoken");
+const AppError = require("../../common/errors/AppError");
 
 const registerUser = async (userData) => {
     const user = await User.create(userData);
@@ -11,13 +12,13 @@ const loginUser = async (email, password) => {
     const user = await User.findOne({ email });
 
     if (!user) {
-        throw new Error("Invalid email or password");
+        throw new AppError("Invalid email or password", 401);
     }
 
     const isPasswordMatched = await bcrypt.compare(password, user.password);
 
     if (!isPasswordMatched) {
-        throw new Error("Invalid email or password");
+        throw new AppError("Invalid email or password", 401);
     }
 
     const token = jwt.sign(
