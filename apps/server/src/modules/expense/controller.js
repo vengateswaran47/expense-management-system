@@ -1,6 +1,10 @@
 const ApiResponse = require("../../common/responses/apiResponse");
-const { createExpense } = require("./service");
-const { createExpenseSchema } = require("./validation");
+const { createExpense, updateExpense } = require("./service");
+
+const {
+    createExpenseSchema,
+    updateExpenseSchema,
+} = require("./validation");
 
 const create = async (req, res, next) => {
     try {
@@ -29,6 +33,35 @@ const create = async (req, res, next) => {
     }
 };
 
+const update = async (req, res, next) => {
+    try {
+        const { error } = updateExpenseSchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json(
+                new ApiResponse(false, error.details[0].message)
+            );
+        }
+
+        const expense = await updateExpense(
+            req.params.expenseId,
+            req.user.userId,
+            req.body
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Expense updated successfully",
+                expense
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     create,
+    update,
 };
