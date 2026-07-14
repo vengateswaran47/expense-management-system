@@ -4,6 +4,7 @@ const {
     updateExpense,
     deleteExpense,
     getMyExpenses,
+    getExpenseById,
 } = require("./service");
 
 const {
@@ -100,9 +101,29 @@ const getMyExpensesHandler = async (req, res, next) => {
     }
 };
 
+const getExpenseByIdHandler = async (req, res, next) => {
+    try {
+        const expense = await getExpenseById(
+            req.params.expenseId,
+            req.user.userId
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Expense fetched successfully",
+                expense
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     create,
     update,
     remove,
     getMyExpensesHandler,
+    getExpenseByIdHandler,
 };

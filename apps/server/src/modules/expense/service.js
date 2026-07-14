@@ -53,9 +53,26 @@ const getMyExpenses = async (employeeId) => {
     return expenses;
 };
 
+const getExpenseById = async (expenseId, employeeId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.employee.toString() !== employeeId) {
+        throw new AppError(
+            "You are not allowed to view this expense",
+            403
+        );
+    }
+
+    return expense;
+};
 module.exports = {
     createExpense,
     updateExpense,
     deleteExpense,
     getMyExpenses,
+    getExpenseById,
 };
