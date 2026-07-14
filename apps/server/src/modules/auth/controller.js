@@ -1,7 +1,18 @@
 const { registerUser, loginUser } = require("./service");
 const ApiResponse = require("../../common/responses/apiResponse");
+const {
+    registerSchema,
+    loginSchema,
+} = require("./validation");
 
 const register = async (req, res, next) => {
+    const { error } = registerSchema.validate(req.body);
+
+if (error) {
+    return res.status(400).json(
+        new ApiResponse(false, error.details[0].message)
+    );
+}
     try {
         const user = await registerUser(req.body);
 
@@ -14,6 +25,13 @@ const register = async (req, res, next) => {
 };
 
 const login = async (req, res, next) => {
+    const { error } = loginSchema.validate(req.body);
+
+if (error) {
+    return res.status(400).json(
+        new ApiResponse(false, error.details[0].message)
+    );
+}
     try {
         const { email, password } = req.body;
 
