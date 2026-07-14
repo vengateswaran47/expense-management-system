@@ -5,7 +5,14 @@ const AppError = require("../../common/errors/AppError");
 
 const registerUser = async (userData) => {
     const user = await User.create(userData);
-    return user;
+    return {
+    id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    role: user.role,
+    isActive: user.isActive,
+    createdAt: user.createdAt,
+};
 };
 
 const loginUser = async (email, password) => {
@@ -35,11 +42,12 @@ const loginUser = async (email, password) => {
 return {
     token,
     user: {
-        id: user._id,
-        fullName: user.fullName,
-        email: user.email,
-        role: user.role,
-    },
+    id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    role: user.role,
+    isActive: user.isActive,
+},
 };
 };
 
