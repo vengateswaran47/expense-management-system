@@ -1,13 +1,33 @@
 const Expense = require("./model");
 const AppError = require("../../common/errors/AppError");
+const Category = require("../category/model");
 
 const createExpense = async (expenseData) => {
+    const category = await Category.findOne({
+    _id: expenseData.category,
+    isActive: true,
+});
+
+if (!category) {
+    throw new AppError("Invalid category", 400);
+}
     const expense = await Expense.create(expenseData);
 
     return expense;
 };
 
 const updateExpense = async (expenseId, employeeId, updateData) => {
+
+    if (updateData.category) {
+    const category = await Category.findOne({
+        _id: updateData.category,
+        isActive: true,
+    });
+
+    if (!category) {
+        throw new AppError("Invalid category", 400);
+    }
+   }
     const expense = await Expense.findById(expenseId);
 
     if (!expense) {
@@ -48,13 +68,13 @@ const deleteExpense = async (expenseId, employeeId) => {
 const getMyExpenses = async (employeeId) => {
     const expenses = await Expense.find({
         employee: employeeId,
-    }).sort({ createdAt: -1 });
+    }).sort({ createdAt: -1 }).populate("category", "name");
 
     return expenses;
 };
 
 const getExpenseById = async (expenseId, employeeId) => {
-    const expense = await Expense.findById(expenseId);
+    const expense = await Expense.findById(expenseId).populate("category", "name");
 
     if (!expense) {
         throw new AppError("Expense not found", 404);
