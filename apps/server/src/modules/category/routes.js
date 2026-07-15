@@ -3,6 +3,7 @@ const express = require("express");
 const {
     create,
     getAll,
+    update,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -23,4 +24,10 @@ router.get(
     getAll
 );
 
+router.put(
+    "/:categoryId",
+    authenticate,
+    authorize("Admin"),
+    update
+);
 module.exports = router;

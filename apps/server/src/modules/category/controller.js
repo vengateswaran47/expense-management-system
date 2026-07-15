@@ -2,8 +2,13 @@ const ApiResponse = require("../../common/responses/apiResponse");
 const {
     createCategory,
     getAllCategories,
+    updateCategory,
 } = require("./service");
-const { createCategorySchema } = require("./validation");
+
+const {
+    createCategorySchema,
+    updateCategorySchema,
+} = require("./validation");
 
 const create = async (req, res, next) => {
     try {
@@ -45,7 +50,35 @@ const getAll = async (req, res, next) => {
     }
 };
 
+const update = async (req, res, next) => {
+    try {
+        const { error } = updateCategorySchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json(
+                new ApiResponse(false, error.details[0].message)
+            );
+        }
+
+        const category = await updateCategory(
+            req.params.categoryId,
+            req.body
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Category updated successfully",
+                category
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     create,
     getAll,
+    update,
 };

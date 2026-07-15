@@ -22,7 +22,37 @@ const getAllCategories = async () => {
 
     return categories;
 };
+
+const updateCategory = async (categoryId, updateData) => {
+    const category = await Category.findById(categoryId);
+
+    if (!category) {
+        throw new AppError("Category not found", 404);
+    }
+
+    if (updateData.name) {
+        const existingCategory = await Category.findOne({
+            name: updateData.name,
+            _id: { $ne: categoryId },
+        });
+
+        if (existingCategory) {
+            throw new AppError("Category already exists", 400);
+        }
+
+        category.name = updateData.name;
+    }
+
+    if (updateData.description !== undefined) {
+        category.description = updateData.description;
+    }
+
+    await category.save();
+
+    return category;
+};
 module.exports = {
     createCategory,
     getAllCategories,
+    updateCategory,
 };
