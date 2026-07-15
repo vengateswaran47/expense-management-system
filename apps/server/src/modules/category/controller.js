@@ -3,6 +3,7 @@ const {
     createCategory,
     getAllCategories,
     updateCategory,
+    deleteCategory,
 } = require("./service");
 
 const {
@@ -77,8 +78,24 @@ const update = async (req, res, next) => {
     }
 };
 
+const remove = async (req, res, next) => {
+    try {
+        await deleteCategory(req.params.categoryId);
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Category deleted successfully",
+                null
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     create,
     getAll,
     update,
+    remove,
 };

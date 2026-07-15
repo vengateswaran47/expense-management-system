@@ -51,8 +51,21 @@ const updateCategory = async (categoryId, updateData) => {
 
     return category;
 };
+
+const deleteCategory = async (categoryId) => {
+    const category = await Category.findById(categoryId);
+
+    if (!category) {
+        throw new AppError("Category not found", 404);
+    }
+
+    category.isActive = false;
+
+    await category.save();
+};
 module.exports = {
     createCategory,
     getAllCategories,
     updateCategory,
+    deleteCategory,
 };

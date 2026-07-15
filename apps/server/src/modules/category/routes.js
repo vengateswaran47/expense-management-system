@@ -4,6 +4,7 @@ const {
     create,
     getAll,
     update,
+    remove,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -29,5 +30,12 @@ router.put(
     authenticate,
     authorize("Admin"),
     update
+);
+
+router.delete(
+    "/:categoryId",
+    authenticate,
+    authorize("Admin"),
+    remove
 );
 module.exports = router;
