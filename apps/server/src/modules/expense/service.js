@@ -69,10 +69,39 @@ const getExpenseById = async (expenseId, employeeId) => {
 
     return expense;
 };
+
+const submitExpense = async (expenseId, employeeId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.employee.toString() !== employeeId) {
+        throw new AppError(
+            "You are not allowed to submit this expense",
+            403
+        );
+    }
+
+    if (expense.status !== "Draft") {
+        throw new AppError(
+            "Only draft expenses can be submitted",
+            400
+        );
+    }
+
+    expense.status = "Submitted";
+
+    await expense.save();
+
+    return expense;
+};
 module.exports = {
     createExpense,
     updateExpense,
     deleteExpense,
     getMyExpenses,
     getExpenseById,
+    submitExpense,
 };

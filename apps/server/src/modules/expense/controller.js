@@ -5,6 +5,7 @@ const {
     deleteExpense,
     getMyExpenses,
     getExpenseById,
+    submitExpense,
 } = require("./service");
 
 const {
@@ -120,10 +121,30 @@ const getExpenseByIdHandler = async (req, res, next) => {
     }
 };
 
+const submit = async (req, res, next) => {
+    try {
+        const expense = await submitExpense(
+            req.params.expenseId,
+            req.user.userId
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Expense submitted successfully",
+                expense
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     create,
     update,
     remove,
     getMyExpensesHandler,
     getExpenseByIdHandler,
+    submit,
 };
