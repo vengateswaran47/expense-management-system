@@ -1,6 +1,9 @@
 const express = require("express");
 
-const { create } = require("./controller");
+const {
+    create,
+    getAll,
+} = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
 const authorize = require("../../middlewares/authorize.middleware");
@@ -12,6 +15,12 @@ router.post(
     authenticate,
     authorize("Admin"),
     create
+);
+
+router.get(
+    "/",
+    authenticate,
+    getAll
 );
 
 module.exports = router;

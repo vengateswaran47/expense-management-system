@@ -15,6 +15,14 @@ const createCategory = async (categoryData) => {
     return category;
 };
 
+const getAllCategories = async () => {
+    const categories = await Category.find({
+        isActive: true,
+    }).sort({ name: 1 });
+
+    return categories;
+};
 module.exports = {
     createCategory,
+    getAllCategories,
 };

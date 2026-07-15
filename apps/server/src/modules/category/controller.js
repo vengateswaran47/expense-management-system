@@ -1,5 +1,8 @@
 const ApiResponse = require("../../common/responses/apiResponse");
-const { createCategory } = require("./service");
+const {
+    createCategory,
+    getAllCategories,
+} = require("./service");
 const { createCategorySchema } = require("./validation");
 
 const create = async (req, res, next) => {
@@ -26,6 +29,23 @@ const create = async (req, res, next) => {
     }
 };
 
+const getAll = async (req, res, next) => {
+    try {
+        const categories = await getAllCategories();
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Categories fetched successfully",
+                categories
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     create,
+    getAll,
 };
