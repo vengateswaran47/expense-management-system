@@ -6,6 +6,11 @@ const updateUserRoleSchema = Joi.object({
         .required(),
 });
 
+const updateUserStatusSchema = Joi.object({
+    isActive: Joi.boolean().required(),
+});
+
 module.exports = {
     updateUserRoleSchema,
+    updateUserStatusSchema,
 };

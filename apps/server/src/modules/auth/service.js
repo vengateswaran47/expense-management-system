@@ -18,9 +18,9 @@ const registerUser = async (userData) => {
 const loginUser = async (email, password) => {
     const user = await User.findOne({ email });
 
-    if (!user) {
-        throw new AppError("Invalid email or password", 401);
-    }
+    if (!user.isActive) {
+    throw new AppError("Your account has been deactivated", 403);
+}
 
     const isPasswordMatched = await bcrypt.compare(password, user.password);
 

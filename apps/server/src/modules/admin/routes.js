@@ -4,6 +4,7 @@ const {
     getAll,
     getById,
     updateRole,
+    updateStatus,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -30,5 +31,12 @@ router.patch(
     authenticate,
     authorize("Admin"),
     updateRole
+);
+
+router.patch(
+    "/users/:userId/status",
+    authenticate,
+    authorize("Admin"),
+    updateStatus
 );
 module.exports = router;

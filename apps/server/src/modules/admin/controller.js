@@ -3,10 +3,12 @@ const {
     getAllUsers,
     getUserById,
     updateUserRole,
+    updateUserStatus,
 } = require("./service");
 
 const {
     updateUserRoleSchema,
+    updateUserStatusSchema,
 } = require("./validation");
 
 const getAll = async (req, res, next) => {
@@ -68,8 +70,36 @@ const updateRole = async (req, res, next) => {
     }
 };
 
+const updateStatus = async (req, res, next) => {
+    try {
+        const { error } = updateUserStatusSchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json(
+                new ApiResponse(false, error.details[0].message)
+            );
+        }
+
+        const user = await updateUserStatus(
+            req.params.userId,
+            req.body.isActive
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "User status updated successfully",
+                user
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     getAll,
     getById,
     updateRole,
+    updateStatus,
 };
