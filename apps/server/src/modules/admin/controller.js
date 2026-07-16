@@ -4,6 +4,7 @@ const {
     getUserById,
     updateUserRole,
     updateUserStatus,
+    getDashboardStats,
 } = require("./service");
 
 const {
@@ -97,9 +98,25 @@ const updateStatus = async (req, res, next) => {
     }
 };
 
+const dashboard = async (req, res, next) => {
+    try {
+        const stats = await getDashboardStats();
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Dashboard statistics fetched successfully",
+                stats
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     getAll,
     getById,
     updateRole,
     updateStatus,
+    dashboard,
 };

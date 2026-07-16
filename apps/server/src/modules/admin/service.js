@@ -1,5 +1,7 @@
 const User = require("../auth/model");
 const AppError = require("../../common/errors/AppError");
+const Expense = require("../expense/model");
+const Category = require("../category/model");
 const getAllUsers = async () => {
     const users = await User.find()
         .select("-password")
@@ -47,9 +49,47 @@ const updateUserStatus = async (userId, isActive) => {
     return user;
 };
 
+const getDashboardStats = async () => {
+    const [
+        totalUsers,
+        totalCategories,
+        totalExpenses,
+        draftExpenses,
+        submittedExpenses,
+        approvedExpenses,
+        rejectedExpenses,
+        reimbursedExpenses,
+    ] = await Promise.all([
+        User.countDocuments({ isActive: true }),
+        Category.countDocuments({ isActive: true }),
+        Expense.countDocuments(),
+        Expense.countDocuments({ status: "Draft" }),
+        Expense.countDocuments({ status: "Submitted" }),
+        Expense.countDocuments({ status: "Finance Approved" }),
+        Expense.countDocuments({
+            status: {
+                $in: ["Manager Rejected", "Finance Rejected"],
+            },
+        }),
+        Expense.countDocuments({ status: "Reimbursed" }),
+    ]);
+
+    return {
+        totalUsers,
+        totalCategories,
+        totalExpenses,
+        draftExpenses,
+        submittedExpenses,
+        approvedExpenses,
+        rejectedExpenses,
+        reimbursedExpenses,
+    };
+};
+
 module.exports = {
     getAllUsers,
     getUserById,
     updateUserRole,
     updateUserStatus,
+    getDashboardStats,
 };
