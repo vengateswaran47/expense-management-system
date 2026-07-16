@@ -3,6 +3,7 @@ const express = require("express");
 const {
     getAll,
     getById,
+    updateRole,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -22,5 +23,12 @@ router.get(
     authenticate,
     authorize("Admin"),
     getById
+);
+
+router.patch(
+    "/users/:userId/role",
+    authenticate,
+    authorize("Admin"),
+    updateRole
 );
 module.exports = router;

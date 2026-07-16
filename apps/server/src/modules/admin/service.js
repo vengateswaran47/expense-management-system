@@ -20,7 +20,22 @@ const getUserById = async (userId) => {
     return user;
 };
 
+const updateUserRole = async (userId, role) => {
+    const user = await User.findById(userId);
+
+    if (!user) {
+        throw new AppError("User not found", 404);
+    }
+
+    user.role = role;
+
+    await user.save();
+
+    return user;
+};
+
 module.exports = {
     getAllUsers,
     getUserById,
+    updateUserRole,
 };

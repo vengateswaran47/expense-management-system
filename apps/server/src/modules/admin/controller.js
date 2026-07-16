@@ -2,7 +2,12 @@ const ApiResponse = require("../../common/responses/apiResponse");
 const {
     getAllUsers,
     getUserById,
+    updateUserRole,
 } = require("./service");
+
+const {
+    updateUserRoleSchema,
+} = require("./validation");
 
 const getAll = async (req, res, next) => {
     try {
@@ -36,7 +41,35 @@ const getById = async (req, res, next) => {
     }
 };
 
+const updateRole = async (req, res, next) => {
+    try {
+        const { error } = updateUserRoleSchema.validate(req.body);
+
+        if (error) {
+            return res.status(400).json(
+                new ApiResponse(false, error.details[0].message)
+            );
+        }
+
+        const user = await updateUserRole(
+            req.params.userId,
+            req.body.role
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "User role updated successfully",
+                user
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     getAll,
     getById,
+    updateRole,
 };
