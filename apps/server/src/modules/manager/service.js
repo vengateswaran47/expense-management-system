@@ -33,7 +33,28 @@ const approveExpense = async (expenseId) => {
 
     return expense;
 };
+const rejectExpense = async (expenseId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.status !== "Submitted") {
+        throw new AppError(
+            "Only submitted expenses can be rejected",
+            400
+        );
+    }
+
+    expense.status = "Manager Rejected";
+
+    await expense.save();
+
+    return expense;
+};
 module.exports = {
     getSubmittedExpenses,
     approveExpense,
+    rejectExpense,
 };
