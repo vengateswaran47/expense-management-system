@@ -3,6 +3,7 @@ const {
     getSubmittedExpenses,
     approveExpense,
     rejectExpense,
+    getDashboardStats,
 } = require("./service");
 
 const getSubmitted = async (req, res, next) => {
@@ -51,8 +52,25 @@ const reject = async (req, res, next) => {
         next(error);
     }
 };
+
+const dashboard = async (req, res, next) => {
+    try {
+        const stats = await getDashboardStats();
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Manager dashboard fetched successfully",
+                stats
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     getSubmitted,
     approve,
     reject,
+    dashboard,
 };
