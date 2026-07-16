@@ -11,6 +11,29 @@ const getSubmittedExpenses = async () => {
     return expenses;
 };
 
+const AppError = require("../../common/errors/AppError");
+
+const approveExpense = async (expenseId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.status !== "Submitted") {
+        throw new AppError(
+            "Only submitted expenses can be approved",
+            400
+        );
+    }
+
+    expense.status = "Manager Approved";
+
+    await expense.save();
+
+    return expense;
+};
 module.exports = {
     getSubmittedExpenses,
+    approveExpense,
 };

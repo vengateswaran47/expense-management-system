@@ -1,6 +1,9 @@
 const express = require("express");
 
-const { getSubmitted } = require("./controller");
+const {
+    getSubmitted,
+    approve,
+} = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
 const authorize = require("../../middlewares/authorize.middleware");
@@ -12,6 +15,12 @@ router.get(
     authenticate,
     authorize("Manager"),
     getSubmitted
+);
+router.patch(
+    "/expenses/:expenseId/approve",
+    authenticate,
+    authorize("Manager"),
+    approve
 );
 
 module.exports = router;
