@@ -5,6 +5,7 @@ const {
     approve,
     reject,
     reimburse,
+    dashboard,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -12,6 +13,12 @@ const authorize = require("../../middlewares/authorize.middleware");
 
 const router = express.Router();
 
+router.get(
+    "/dashboard",
+    authenticate,
+    authorize("Finance"),
+    dashboard
+);
 router.get(
     "/expenses",
     authenticate,

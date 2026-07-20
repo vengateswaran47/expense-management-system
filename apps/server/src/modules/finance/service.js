@@ -74,9 +74,30 @@ const reimburseExpense = async (expenseId) => {
 
     return expense;
 };
+const getDashboardStats = async () => {
+    const [
+        managerApprovedExpenses,
+        financeApprovedExpenses,
+        financeRejectedExpenses,
+        reimbursedExpenses,
+    ] = await Promise.all([
+        Expense.countDocuments({ status: "Manager Approved" }),
+        Expense.countDocuments({ status: "Finance Approved" }),
+        Expense.countDocuments({ status: "Finance Rejected" }),
+        Expense.countDocuments({ status: "Reimbursed" }),
+    ]);
+
+    return {
+        managerApprovedExpenses,
+        financeApprovedExpenses,
+        financeRejectedExpenses,
+        reimbursedExpenses,
+    };
+}; 
 module.exports = {
     getManagerApprovedExpenses,
     approveExpense,
     rejectExpense,
     reimburseExpense,
+    getDashboardStats,
 };
