@@ -10,6 +10,7 @@ const expenseRoutes = require("./modules/expense");
 const categoryRoutes = require("./modules/category");
 const adminRoutes = require("./modules/admin");
 const managerRoutes = require("./modules/manager");
+const financeRoutes = require("./modules/finance");
 
 
 const app = express();
@@ -30,6 +31,7 @@ app.use("/api/v1/expenses", expenseRoutes);
 app.use("/api/v1/categories", categoryRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/manager", managerRoutes);
+app.use("/api/v1/finance", financeRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
