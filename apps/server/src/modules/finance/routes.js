@@ -4,6 +4,7 @@ const {
     getManagerApproved,
     approve,
     reject,
+    reimburse,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -28,5 +29,11 @@ router.patch(
     authenticate,
     authorize("Finance"),
     reject
+);
+router.patch(
+    "/expenses/:expenseId/reimburse",
+    authenticate,
+    authorize("Finance"),
+    reimburse
 );
 module.exports = router;

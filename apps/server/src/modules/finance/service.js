@@ -54,8 +54,29 @@ const rejectExpense = async (expenseId) => {
 
     return expense;
 };
+const reimburseExpense = async (expenseId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.status !== "Finance Approved") {
+        throw new AppError(
+            "Only finance approved expenses can be reimbursed",
+            400
+        );
+    }
+
+    expense.status = "Reimbursed";
+
+    await expense.save();
+
+    return expense;
+};
 module.exports = {
     getManagerApprovedExpenses,
     approveExpense,
     rejectExpense,
+    reimburseExpense,
 };

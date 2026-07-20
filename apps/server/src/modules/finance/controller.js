@@ -3,6 +3,7 @@ const {
     getManagerApprovedExpenses,
     approveExpense,
     rejectExpense,
+    reimburseExpense,
 } = require("./service");
 
 const getManagerApproved = async (req, res, next) => {
@@ -51,8 +52,24 @@ const reject = async (req, res, next) => {
         next(error);
     }
 };
+const reimburse = async (req, res, next) => {
+    try {
+        const expense = await reimburseExpense(req.params.expenseId);
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Expense reimbursed successfully",
+                expense
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     getManagerApproved,
     approve,
     reject,
+    reimburse,
 };
