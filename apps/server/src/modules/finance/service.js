@@ -11,6 +11,29 @@ const getManagerApprovedExpenses = async () => {
     return expenses;
 };
 
+const AppError = require("../../common/errors/AppError");
+
+const approveExpense = async (expenseId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.status !== "Manager Approved") {
+        throw new AppError(
+            "Only manager approved expenses can be approved",
+            400
+        );
+    }
+
+    expense.status = "Finance Approved";
+
+    await expense.save();
+
+    return expense;
+};
 module.exports = {
     getManagerApprovedExpenses,
+    approveExpense,
 };

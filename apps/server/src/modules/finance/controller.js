@@ -1,5 +1,8 @@
 const ApiResponse = require("../../common/responses/apiResponse");
-const { getManagerApprovedExpenses } = require("./service");
+const {
+    getManagerApprovedExpenses,
+    approveExpense,
+} = require("./service");
 
 const getManagerApproved = async (req, res, next) => {
     try {
@@ -17,6 +20,22 @@ const getManagerApproved = async (req, res, next) => {
     }
 };
 
+const approve = async (req, res, next) => {
+    try {
+        const expense = await approveExpense(req.params.expenseId);
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Expense approved successfully",
+                expense
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 module.exports = {
     getManagerApproved,
+    approve,
 };
