@@ -3,6 +3,7 @@ const express = require("express");
 const {
     getManagerApproved,
     approve,
+    reject,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -22,5 +23,10 @@ router.patch(
     authorize("Finance"),
     approve
 );
-
+router.patch(
+    "/expenses/:expenseId/reject",
+    authenticate,
+    authorize("Finance"),
+    reject
+);
 module.exports = router;

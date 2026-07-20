@@ -1,5 +1,5 @@
 const Expense = require("../expense/model");
-
+const AppError = require("../../common/errors/AppError");
 const getManagerApprovedExpenses = async () => {
     const expenses = await Expense.find({
         status: "Manager Approved",
@@ -11,7 +11,7 @@ const getManagerApprovedExpenses = async () => {
     return expenses;
 };
 
-const AppError = require("../../common/errors/AppError");
+
 
 const approveExpense = async (expenseId) => {
     const expense = await Expense.findById(expenseId);
@@ -33,7 +33,29 @@ const approveExpense = async (expenseId) => {
 
     return expense;
 };
+
+const rejectExpense = async (expenseId) => {
+    const expense = await Expense.findById(expenseId);
+
+    if (!expense) {
+        throw new AppError("Expense not found", 404);
+    }
+
+    if (expense.status !== "Manager Approved") {
+        throw new AppError(
+            "Only manager approved expenses can be rejected",
+            400
+        );
+    }
+
+    expense.status = "Finance Rejected";
+
+    await expense.save();
+
+    return expense;
+};
 module.exports = {
     getManagerApprovedExpenses,
     approveExpense,
+    rejectExpense,
 };
