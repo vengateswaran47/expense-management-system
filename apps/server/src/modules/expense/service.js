@@ -2,7 +2,14 @@ const Expense = require("./model");
 const AppError = require("../../common/errors/AppError");
 const Category = require("../category/model");
 
-const createExpense = async (expenseData) => {
+const createExpense = async (req) => {
+
+    const expenseData = {
+    ...req.body,
+    employee: req.user.userId,
+    receipt: req.file ? req.file.path : null,
+}; 
+
     const category = await Category.findOne({
     _id: expenseData.category,
     isActive: true,

@@ -23,10 +23,7 @@ const create = async (req, res, next) => {
                 .json(new ApiResponse(false, error.details[0].message));
         }
 
-        const expense = await createExpense({
-            ...req.body,
-            employee: req.user.userId,
-        });
+        const expense = await createExpense(req);
 
         res.status(201).json(
             new ApiResponse(
