@@ -85,7 +85,7 @@ const remove = async (req, res, next) => {
 
 const getMyExpensesHandler = async (req, res, next) => {
     try {
-        const expenses = await getMyExpenses(req.user.userId,req.query.search);
+        const expenses = await getMyExpenses(req.user.userId,req.query);
 
         res.status(200).json(
             new ApiResponse(
