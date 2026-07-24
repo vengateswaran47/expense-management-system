@@ -14,6 +14,7 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "./utils/auth";
 import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/employee/Dashboard";
+import CategoryList from "./pages/category/CategoryList";
 
 
 function App(){
@@ -48,6 +49,16 @@ function App(){
 
                 }
 
+            />
+            <Route
+                path="/categories"
+                element={
+                   <ProtectedRoute>
+                   <MainLayout>
+                   <CategoryList />
+                   </MainLayout>
+                 </ProtectedRoute>
+               }
             />
 
         </Routes>
