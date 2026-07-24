@@ -80,7 +80,14 @@ const getMyExpenses = async (employeeId, filters) => {
     category,
     startDate,
     endDate,
+    page = 1,
+    limit = 10,
 } = filters;
+
+const pageNumber = Number(page);
+const limitNumber = Number(limit);
+
+const skip = (pageNumber - 1) * limitNumber;
 
 const query = {
     employee: employeeId,
@@ -125,9 +132,23 @@ if (startDate || endDate) {
 
 const expenses = await Expense.find(query)
     .populate("category", "name")
-    .sort({ createdAt: -1 });
+    .sort({ createdAt: -1 })
+    .skip(skip)
+    .limit(limitNumber);
 
-return expenses;
+    const totalRecords = await Expense.countDocuments(query);
+
+return {
+    expenses,
+    pagination: {
+        totalRecords,
+        totalPages: Math.ceil(totalRecords / limitNumber),
+        currentPage: pageNumber,
+        limit: limitNumber,
+        hasNextPage: pageNumber < Math.ceil(totalRecords / limitNumber),
+        hasPreviousPage: pageNumber > 1,
+    },
+};
 };
 
 const getExpenseById = async (expenseId, employeeId) => {
