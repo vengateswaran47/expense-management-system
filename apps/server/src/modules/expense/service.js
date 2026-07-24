@@ -74,7 +74,7 @@ const deleteExpense = async (expenseId, employeeId) => {
 
 const getMyExpenses = async (employeeId, filters) => {
 
-    const {
+   const {
     search,
     status,
     category,
@@ -82,12 +82,17 @@ const getMyExpenses = async (employeeId, filters) => {
     endDate,
     page = 1,
     limit = 10,
+    sortBy = "createdAt",
+    order = "desc",
 } = filters;
 
 const pageNumber = Number(page);
 const limitNumber = Number(limit);
 
 const skip = (pageNumber - 1) * limitNumber;
+const sortOptions = {
+    [sortBy]: order === "asc" ? 1 : -1,
+};
 
 const query = {
     employee: employeeId,
@@ -132,7 +137,7 @@ if (startDate || endDate) {
 
 const expenses = await Expense.find(query)
     .populate("category", "name")
-    .sort({ createdAt: -1 })
+    .sort(sortOptions)
     .skip(skip)
     .limit(limitNumber);
 
