@@ -72,10 +72,21 @@ const deleteExpense = async (expenseId, employeeId) => {
     await expense.deleteOne();
 };
 
-const getMyExpenses = async (employeeId) => {
-    const expenses = await Expense.find({
-        employee: employeeId,
-    }).sort({ createdAt: -1 }).populate("category", "name");
+const getMyExpenses = async (employeeId, search) => {
+
+    const query = {
+    employee: employeeId,
+};
+
+if (search) {
+    query.$or = [
+        { title: { $regex: search, $options: "i" } },
+        { description: { $regex: search, $options: "i" } },
+    ];
+}
+
+    const expenses = await Expense.find(query
+    ).sort({ createdAt: -1 }).populate("category", "name");
 
     return expenses;
 };
