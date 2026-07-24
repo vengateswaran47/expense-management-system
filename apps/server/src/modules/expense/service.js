@@ -234,6 +234,54 @@ const submitExpense = async (expenseId, employeeId) => {
 
     return expense;
 };
+const getDashboardSummary = async (employeeId) => {
+    const expenses = await Expense.find({
+        employee: employeeId,
+    });
+
+    const summary = {
+        totalExpenses: expenses.length,
+        totalAmount: 0,
+        draft: 0,
+        submitted: 0,
+        managerApproved: 0,
+        financeApproved: 0,
+        rejected: 0,
+        reimbursed: 0,
+    };
+
+    expenses.forEach((expense) => {
+        summary.totalAmount += expense.amount;
+
+        switch (expense.status) {
+            case "Draft":
+                summary.draft++;
+                break;
+
+            case "Submitted":
+                summary.submitted++;
+                break;
+
+            case "Manager Approved":
+                summary.managerApproved++;
+                break;
+
+            case "Finance Approved":
+                summary.financeApproved++;
+                break;
+
+            case "Rejected":
+                summary.rejected++;
+                break;
+
+            case "Reimbursed":
+                summary.reimbursed++;
+                break;
+        }
+    });
+
+    return summary;
+};
 module.exports = {
     createExpense,
     updateExpense,
@@ -241,4 +289,5 @@ module.exports = {
     getMyExpenses,
     getExpenseById,
     submitExpense,
+    getDashboardSummary,
 };

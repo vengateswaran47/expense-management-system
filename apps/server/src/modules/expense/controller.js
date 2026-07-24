@@ -6,6 +6,7 @@ const {
     getMyExpenses,
     getExpenseById,
     submitExpense,
+    getDashboardSummary,
 } = require("./service");
 
 const {
@@ -136,6 +137,23 @@ const submit = async (req, res, next) => {
         next(error);
     }
 };
+const getDashboardSummaryHandler = async (req, res, next) => {
+    try {
+        const summary = await getDashboardSummary(
+            req.user.userId
+        );
+
+        res.status(200).json(
+            new ApiResponse(
+                true,
+                "Dashboard summary fetched successfully",
+                summary
+            )
+        );
+    } catch (error) {
+        next(error);
+    }
+};
 
 module.exports = {
     create,
@@ -144,4 +162,5 @@ module.exports = {
     getMyExpensesHandler,
     getExpenseByIdHandler,
     submit,
+    getDashboardSummaryHandler,
 };
