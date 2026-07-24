@@ -88,8 +88,42 @@ const getMyExpenses = async (employeeId, filters) => {
 
 const pageNumber = Number(page);
 const limitNumber = Number(limit);
+const allowedSortFields = [
+    "createdAt",
+    "expenseDate",
+    "amount",
+];
+
+if (!allowedSortFields.includes(sortBy)) {
+    throw new AppError(
+        "Invalid sort field. Allowed values: createdAt, expenseDate, amount",
+        400
+    );
+}
+
+if (!["asc", "desc"].includes(order)) {
+    throw new AppError(
+        "Order must be either 'asc' or 'desc'",
+        400
+    );
+}
+
+if (pageNumber < 1) {
+    throw new AppError(
+        "Page must be greater than 0",
+        400
+    );
+}
+
+if (limitNumber < 1 || limitNumber > 100) {
+    throw new AppError(
+        "Limit must be between 1 and 100",
+        400
+    );
+}
 
 const skip = (pageNumber - 1) * limitNumber;
+
 const sortOptions = {
     [sortBy]: order === "asc" ? 1 : -1,
 };
