@@ -12,55 +12,48 @@ import Login from "./pages/auth/Login";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import { useNavigate } from "react-router-dom";
 import { logout } from "./utils/auth";
+import MainLayout from "./layouts/MainLayout";
+import Dashboard from "./pages/employee/Dashboard";
 
-function Dashboard() {
 
-    const navigate = useNavigate();
+function App(){
 
-    const handleLogout = () => {
+    return(
 
-        logout();
-
-        navigate("/login");
-
-    };
-
-    return (
-
-        <div>
-
-            <h1>Dashboard</h1>
-
-            <button onClick={handleLogout}>
-                Logout
-            </button>
-
-        </div>
-
-    );
-
-}
-
-function App() {
-    return (
         <Routes>
 
             <Route
+
                 path="/login"
-                element={<Login />}
+
+                element={<Login/>}
+
             />
 
             <Route
+
                 path="/"
+
                 element={
+
                     <ProtectedRoute>
-                        <Dashboard />
+
+                        <MainLayout>
+
+                            <Dashboard/>
+
+                        </MainLayout>
+
                     </ProtectedRoute>
+
                 }
+
             />
 
         </Routes>
+
     );
+
 }
 
 export default App;
