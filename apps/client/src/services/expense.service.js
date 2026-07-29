@@ -9,3 +9,13 @@ export const getDashboardSummary = async () => {
     return response.data;
 
 };
+
+export const getExpenses = async () => {
+
+    const response = await api.get(
+        "/expenses/my-expenses"
+    );
+
+    return response.data;
+
+};

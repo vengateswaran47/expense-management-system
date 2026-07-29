@@ -1,0 +1,137 @@
+import { useEffect, useState } from "react";
+
+import { getExpenses } from "../../services/expense.service";
+
+import StatusBadge from "../../components/StatusBadge";
+
+import "./ExpenseList.css";
+
+function ExpenseList() {
+
+    const [expenses, setExpenses] = useState([]);
+
+    const [loading, setLoading] = useState(true);
+
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+
+        const fetchExpenses = async () => {
+
+            try {
+
+                const response = await getExpenses();
+
+                setExpenses(response.data.expenses);
+
+            } catch (err) {
+
+                setError(
+                    err.response?.data?.message ||
+                    "Failed to load expenses."
+                );
+
+            } finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+        fetchExpenses();
+
+    }, []);
+
+    if (loading) {
+
+        return <h2>Loading...</h2>;
+
+    }
+
+    if (error) {
+
+        return <h2>{error}</h2>;
+
+    }
+
+    return (
+
+        <div className="expense-container">
+
+            <h1>My Expenses</h1>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {
+
+                        expenses.map((expense) => (
+
+                            <tr key={expense._id}>
+
+                                <td>{expense.title}</td>
+
+                                <td>{expense.category?.name}</td>
+
+                                <td>₹ {expense.amount}</td>
+
+                                <td>
+                                    {new Date(
+                                        expense.expenseDate
+                                    ).toLocaleDateString()}
+                                </td>
+
+                                <td>
+
+                                    <StatusBadge
+                                        status={expense.status}
+                                    />
+
+                                </td>
+
+                                <td>
+
+                                    {
+
+                                        expense.receipt
+                                        ? "Available"
+                                        : "No Receipt"
+
+                                    }
+
+                                </td>
+
+                            </tr>
+
+                        ))
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    );
+
+}
+
+export default ExpenseList;

@@ -23,6 +23,9 @@ function Sidebar() {
             <NavLink to="/reports">
                 Reports
             </NavLink>
+            <NavLink to="/expenses">
+                 Expenses
+            </NavLink>
 
         </aside>
 

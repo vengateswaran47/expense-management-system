@@ -1,0 +1,70 @@
+.expense-container{
+
+    padding:20px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+th,
+td{
+
+    border:1px solid #ddd;
+
+    padding:12px;
+
+    text-align:left;
+
+}
+
+th{
+
+    background:#2563eb;
+
+    color:#fff;
+
+}
+
+.status{
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    color:#fff;
+
+    font-size:14px;
+
+}
+
+.status.draft{
+    background:#6b7280;
+}
+
+.status.submitted{
+    background:#2563eb;
+}
+
+.status.managerapproved{
+    background:#f59e0b;
+}
+
+.status.financeapproved{
+    background:#10b981;
+}
+
+.status.rejected{
+    background:#ef4444;
+}
+
+.status.reimbursed{
+    background:#14b8a6;
+}
