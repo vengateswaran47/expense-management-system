@@ -19,7 +19,7 @@ import ExpenseList from "./pages/expense/ExpenseList";
 import CreateExpense from "./pages/expense/CreateExpense";
 import EditExpense from "./pages/expense/EditExpense";
 import ManagerDashboard from "./pages/manager/ManagerDashboard";
-
+import SubmittedExpenses from "./pages/manager/SubmittedExpenses";
 
 function App(){
 
@@ -114,6 +114,16 @@ function App(){
                      allowedRoles={["Manager"]}>
                         <MainLayout>
                             <ManagerDashboard />
+                        </MainLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/manager/expenses"
+                element={
+                    <ProtectedRoute allowedRoles={["Manager"]}>
+                        <MainLayout>
+                            <SubmittedExpenses />
                         </MainLayout>
                     </ProtectedRoute>
                 }

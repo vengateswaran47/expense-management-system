@@ -9,3 +9,13 @@ export const getManagerDashboard = async () => {
     return response.data;
 
 };
+
+export const getSubmittedExpenses = async () => {
+
+    const response = await api.get(
+        "/manager/expenses"
+    );
+
+    return response.data;
+
+};

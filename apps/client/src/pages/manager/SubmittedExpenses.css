@@ -1,0 +1,33 @@
+.submitted-expenses{
+
+    padding:30px;
+
+}
+
+.submitted-expenses table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+.submitted-expenses th,
+
+.submitted-expenses td{
+
+    border:1px solid #e2e8f0;
+
+    padding:12px;
+
+    text-align:left;
+
+}
+
+.submitted-expenses th{
+
+    background:#f8fafc;
+
+}
