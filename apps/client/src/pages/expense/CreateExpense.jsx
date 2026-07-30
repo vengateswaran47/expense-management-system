@@ -14,17 +14,19 @@ function CreateExpense() {
 
     const [formData, setFormData] = useState({
 
-        title: "",
+    title: "",
 
-        description: "",
+    description: "",
 
-        amount: "",
+    amount: "",
 
-        expenseDate: "",
+    expenseDate: "",
 
-        category: "",
+    category: "",
 
-    });
+    receipt: null,
+
+});
 
     const handleSubmit = async (event) => {
 

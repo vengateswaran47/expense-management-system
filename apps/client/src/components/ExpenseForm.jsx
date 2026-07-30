@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getCategories } from "../services/category.service";
+import ReceiptUpload from "./ReceiptUpload";
 
 function ExpenseForm({ formData, setFormData, onSubmit, loading }) {
 
@@ -132,6 +133,10 @@ function ExpenseForm({ formData, setFormData, onSubmit, loading }) {
                 </select>
 
             </div>
+            <ReceiptUpload
+                formData={formData}
+                setFormData={setFormData}
+            />
 
             <button
                 className="submit-btn"

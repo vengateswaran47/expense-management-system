@@ -129,3 +129,14 @@
     cursor: not-allowed;
 
 }
+.selected-file{
+
+    margin-top:8px;
+
+    color:#16a34a;
+
+    font-size:14px;
+
+    font-weight:500;
+
+}
