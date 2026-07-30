@@ -10,10 +10,15 @@ export const getDashboardSummary = async () => {
 
 };
 
-export const getExpenses = async () => {
+export const getExpenses = async (search = "") => {
 
     const response = await api.get(
-        "/expenses/my-expenses"
+        "/expenses/my-expenses",
+        {
+            params: {
+                search,
+            },
+        }
     );
 
     return response.data;

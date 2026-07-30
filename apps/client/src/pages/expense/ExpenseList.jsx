@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { getExpenses } from "../../services/expense.service";
 
 import StatusBadge from "../../components/StatusBadge";
+import SearchBar from "../../components/SearchBar";
 
 import "./ExpenseList.css";
 
@@ -13,35 +14,38 @@ function ExpenseList() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
 
-        const fetchExpenses = async () => {
+    const fetchExpenses = async () => {
 
-            try {
+        try {
 
-                const response = await getExpenses();
+            setLoading(true);
 
-                setExpenses(response.data.expenses);
+            const response = await getExpenses(search);
 
-            } catch (err) {
+            setExpenses(response.data.expenses);
 
-                setError(
-                    err.response?.data?.message ||
-                    "Failed to load expenses."
-                );
+        } catch (err) {
 
-            } finally {
+            setError(
+                err.response?.data?.message ||
+                "Failed to load expenses."
+            );
 
-                setLoading(false);
+        } finally {
 
-            }
+            setLoading(false);
 
-        };
+        }
 
-        fetchExpenses();
+    };
 
-    }, []);
+    fetchExpenses();
+
+}, [search]);
 
     if (loading) {
 
@@ -60,6 +64,9 @@ function ExpenseList() {
         <div className="expense-container">
 
             <h1>My Expenses</h1>
+            <SearchBar
+                onSearch={setSearch}
+            />
 
             <table>
 
