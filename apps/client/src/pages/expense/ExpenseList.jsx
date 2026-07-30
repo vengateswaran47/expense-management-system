@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { getExpenses } from "../../services/expense.service";
+import {
+    getExpenses,
+    deleteExpense,
+    submitExpense,
+} from "../../services/expense.service";
 
 import StatusBadge from "../../components/StatusBadge";
 import SearchBar from "../../components/SearchBar";
@@ -9,7 +13,6 @@ import FilterBar from "../../components/FilterBar";
 import Pagination from "../../components/Pagination";
 import SortBar from "../../components/SortBar";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import { deleteExpense } from "../../services/expense.service";
 
 import "./ExpenseList.css";
 
@@ -36,6 +39,7 @@ const [deleteLoading, setDeleteLoading] = useState(false);
 
 const [dialogOpen, setDialogOpen] = useState(false);
 const [pagination, setPagination] = useState(null);
+const [submitLoading, setSubmitLoading] = useState(null);
 
     useEffect(() => {
 
@@ -104,6 +108,51 @@ const handleDelete = async () => {
     } finally {
 
         setDeleteLoading(false);
+
+    }
+
+};
+const handleSubmitExpense = async (expenseId) => {
+
+    try {
+
+        setSubmitLoading(expenseId);
+
+        await submitExpense(expenseId);
+
+        setExpenses((previousExpenses) =>
+
+            previousExpenses.map((expense) =>
+
+                expense._id === expenseId
+
+                    ? {
+
+                        ...expense,
+
+                        status: "Submitted",
+
+                    }
+
+                    : expense
+
+            )
+
+        );
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to submit expense."
+
+        );
+
+    } finally {
+
+        setSubmitLoading(null);
 
     }
 
@@ -224,39 +273,79 @@ const handleDelete = async () => {
                                 </td>
                                  <td>
 
-                                    <div className="actions">
+                                        <div className="actions">
 
-                                        <Link to={`/expenses/edit/${expense._id}`}>
+                                            {
 
-                                            <button className="edit-btn">
+                                                expense.status === "Draft" && (
 
-                                                Edit
+                                                    <>
 
-                                            </button>
+                                                        <Link
+                                                            to={`/expenses/edit/${expense._id}`}
+                                                        >
 
-                                        </Link>
+                                                            <button className="edit-btn">
 
-                                        <button
+                                                                Edit
 
-                                            className="delete-btn"
+                                                            </button>
 
-                                            onClick={() => {
+                                                        </Link>
 
-                                                setSelectedExpenseId(expense._id);
+                                                        <button
 
-                                                setDialogOpen(true);
+                                                            className="delete-btn"
 
-                                            }}
+                                                            onClick={() => {
 
-                                        >
+                                                                setSelectedExpenseId(expense._id);
 
-                                            Delete
+                                                                setDialogOpen(true);
 
-                                        </button>
+                                                            }}
 
-                                    </div>
+                                                        >
 
-                                </td>
+                                                            Delete
+
+                                                        </button>
+
+                                                        <button
+
+                                                            className="submit-btn"
+
+                                                            disabled={submitLoading === expense._id}
+
+                                                            onClick={() =>
+
+                                                                handleSubmitExpense(expense._id)
+
+                                                            }
+
+                                                        >
+
+                                                            {
+
+                                                                submitLoading === expense._id
+
+                                                                    ? "Submitting..."
+
+                                                                    : "Submit"
+
+                                                            }
+
+                                                        </button>
+
+                                                    </>
+
+                                                )
+
+                                            }
+
+                                        </div>
+
+                                    </td>
 
                             </tr>
 

@@ -134,3 +134,12 @@ export const deleteExpense = async (expenseId) => {
     return response.data;
 
 };
+export const submitExpense = async (expenseId) => {
+
+    const response = await api.patch(
+        `/expenses/${expenseId}/submit`
+    );
+
+    return response.data;
+
+};

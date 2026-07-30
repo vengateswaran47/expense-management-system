@@ -199,3 +199,26 @@ th{
     cursor:pointer;
 
 }
+.submit-btn{
+
+    padding:8px 14px;
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+.submit-btn:disabled{
+
+    opacity:0.6;
+
+    cursor:not-allowed;
+
+}
