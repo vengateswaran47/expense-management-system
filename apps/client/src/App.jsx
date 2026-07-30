@@ -41,7 +41,8 @@ function App(){
 
                 element={
 
-                    <ProtectedRoute>
+                    <ProtectedRoute
+                     allowedRoles={["Employee"]}>
 
                         <MainLayout>
 
@@ -57,7 +58,8 @@ function App(){
             <Route
                 path="/categories"
                 element={
-                   <ProtectedRoute>
+                   <ProtectedRoute
+                    allowedRoles={["Employee"]}>
                    <MainLayout>
                    <CategoryList />
                    </MainLayout>
@@ -67,7 +69,8 @@ function App(){
             <Route
                path="/expenses"
                 element={
-                <ProtectedRoute>
+                <ProtectedRoute
+                allowedRoles={["Employee"]}>
                     <MainLayout>
                         <ExpenseList />
                     </MainLayout>
@@ -77,7 +80,8 @@ function App(){
             <Route
                 path="/expenses/create"
                 element={
-                    <ProtectedRoute>
+                    <ProtectedRoute
+                     allowedRoles={["Employee"]}>
 
                         <MainLayout>
 
@@ -91,7 +95,8 @@ function App(){
             <Route
                 path="/expenses/edit/:id"
                 element={
-                    <ProtectedRoute>
+                    <ProtectedRoute
+                     allowedRoles={["Employee"]}>
 
                         <MainLayout>
 
@@ -105,7 +110,8 @@ function App(){
             <Route
                 path="/manager"
                 element={
-                    <ProtectedRoute>
+                    <ProtectedRoute
+                     allowedRoles={["Manager"]}>
                         <MainLayout>
                             <ManagerDashboard />
                         </MainLayout>
