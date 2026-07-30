@@ -18,6 +18,7 @@ import CategoryList from "./pages/category/CategoryList";
 import ExpenseList from "./pages/expense/ExpenseList";
 import CreateExpense from "./pages/expense/CreateExpense";
 import EditExpense from "./pages/expense/EditExpense";
+import ManagerDashboard from "./pages/manager/ManagerDashboard";
 
 
 function App(){
@@ -101,6 +102,25 @@ function App(){
                     </ProtectedRoute>
                 }
             />
+            <Route
+
+                    path="/manager"
+
+                    element={
+
+                        <ProtectedRoute>
+
+                            <MainLayout>
+
+                                <ManagerDashboard />
+
+                            </MainLayout>
+
+                        </ProtectedRoute>
+
+                    }
+
+                />
 
         </Routes>
 

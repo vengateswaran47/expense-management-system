@@ -35,7 +35,33 @@ function Login() {
 
             saveToken(response.data.token);
 
-            navigate("/");
+            const role = response.data.user.role;
+
+            switch (role) {
+
+                case "Admin":
+
+                    navigate("/admin");
+
+                    break;
+
+                case "Manager":
+
+                    navigate("/manager");
+
+                    break;
+
+                case "Finance":
+
+                    navigate("/finance");
+
+                    break;
+
+                default:
+
+                    navigate("/");
+
+            }
 
         } catch (err) {
 
