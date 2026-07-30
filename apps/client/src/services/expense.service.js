@@ -68,3 +68,59 @@ export const createExpense = async (formData) => {
     return response.data;
 
 };
+
+export const getExpenseById = async (expenseId) => {
+
+    const response = await api.get(
+        `/expenses/${expenseId}`
+    );
+
+    return response.data;
+
+};
+
+export const updateExpense = async (expenseId, formData) => {
+
+    const expenseData = new FormData();
+
+    expenseData.append("title", formData.title);
+
+    expenseData.append("description", formData.description);
+
+    expenseData.append("amount", formData.amount);
+
+    expenseData.append("expenseDate", formData.expenseDate);
+
+    expenseData.append("category", formData.category);
+
+    if (formData.receipt) {
+
+        expenseData.append(
+            "receipt",
+            formData.receipt
+        );
+
+    }
+
+    const response = await api.put(
+
+        `/expenses/${expenseId}`,
+
+        expenseData,
+
+        {
+
+            headers: {
+
+                "Content-Type":
+                    "multipart/form-data",
+
+            },
+
+        }
+
+    );
+
+    return response.data;
+
+};

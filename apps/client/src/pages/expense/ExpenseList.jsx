@@ -178,6 +178,19 @@ const [pagination, setPagination] = useState(null);
                                     }
 
                                 </td>
+                                 <td>
+
+                                    <Link to={`/expenses/edit/${expense._id}`}>
+
+                                        <button>
+
+                                            Edit
+
+                                        </button>
+
+                                    </Link>
+
+                                </td>
 
                             </tr>
 
