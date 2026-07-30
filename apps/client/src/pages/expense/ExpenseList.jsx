@@ -4,6 +4,7 @@ import { getExpenses } from "../../services/expense.service";
 
 import StatusBadge from "../../components/StatusBadge";
 import SearchBar from "../../components/SearchBar";
+import FilterBar from "../../components/FilterBar";
 
 import "./ExpenseList.css";
 
@@ -14,7 +15,13 @@ function ExpenseList() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
-    const [search, setSearch] = useState("");
+    const [filters, setFilters] = useState({
+    search: "",
+    status: "",
+    category: "",
+    startDate: "",
+    endDate: "",
+});
 
     useEffect(() => {
 
@@ -24,7 +31,7 @@ function ExpenseList() {
 
             setLoading(true);
 
-            const response = await getExpenses(search);
+            const response = await getExpenses(filters);
 
             setExpenses(response.data.expenses);
 
@@ -45,7 +52,7 @@ function ExpenseList() {
 
     fetchExpenses();
 
-}, [search]);
+}, [filters]);
 
     if (loading) {
 
@@ -65,9 +72,17 @@ function ExpenseList() {
 
             <h1>My Expenses</h1>
             <SearchBar
-                onSearch={setSearch}
+                onSearch={(value) =>
+                    setFilters({
+                        ...filters,
+                        search: value,
+                    })
+                }
             />
-
+            <FilterBar
+                filters={filters}
+                onFilterChange={setFilters}
+            />
             <table>
 
                 <thead>

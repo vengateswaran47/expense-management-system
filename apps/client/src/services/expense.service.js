@@ -10,14 +10,12 @@ export const getDashboardSummary = async () => {
 
 };
 
-export const getExpenses = async (search = "") => {
+export const getExpenses = async (filters = {}) => {
 
     const response = await api.get(
         "/expenses/my-expenses",
         {
-            params: {
-                search,
-            },
+            params: filters,
         }
     );
 
