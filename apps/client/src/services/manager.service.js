@@ -1,6 +1,6 @@
 import api from "../api/axios";
 
-export const getDashboardSummary = async () => {
+export const getManagerDashboard = async () => {
 
     const response = await api.get(
         "/manager/dashboard"
