@@ -1,31 +1,86 @@
 import { NavLink } from "react-router-dom";
 
+import { getUser } from "../utils/auth";
+
 import "./Sidebar.css";
 
 function Sidebar() {
+
+    const user = getUser();
+
+    const role = user?.role;
 
     return (
 
         <aside className="sidebar">
 
-            <NavLink to="/">
-                Dashboard
-            </NavLink>
+            {
+                role === "Employee" && (
+                    <>
+                        <NavLink to="/">
+                            Dashboard
+                        </NavLink>
 
-            <NavLink to="/expenses">
-                My Expenses
-            </NavLink>
+                        <NavLink to="/expenses">
+                            My Expenses
+                        </NavLink>
 
-            <NavLink to="/categories">
-                Categories
-            </NavLink>
+                        <NavLink to="/categories">
+                            Categories
+                        </NavLink>
 
-            <NavLink to="/reports">
-                Reports
-            </NavLink>
-            <NavLink to="/expenses">
-                 Expenses
-            </NavLink>
+                        <NavLink to="/reports">
+                            Reports
+                        </NavLink>
+                    </>
+                )
+            }
+
+            {
+                role === "Manager" && (
+                    <>
+                        <NavLink to="/manager">
+                            Dashboard
+                        </NavLink>
+
+                        <NavLink to="/manager/expenses">
+                            Submitted Expenses
+                        </NavLink>
+                    </>
+                )
+            }
+
+            {
+                role === "Finance" && (
+                    <>
+                        <NavLink to="/finance">
+                            Dashboard
+                        </NavLink>
+
+                        <NavLink to="/finance/expenses">
+                            Approved Expenses
+                        </NavLink>
+                    </>
+                )
+            }
+
+            {
+                role === "Admin" && (
+                    <>
+                        <NavLink to="/admin">
+                            Dashboard
+                        </NavLink>
+
+                        <NavLink to="/users">
+                            Users
+                        </NavLink>
+
+                        <NavLink to="/categories">
+                            Categories
+                        </NavLink>
+                    </>
+                )
+            }
 
         </aside>
 
