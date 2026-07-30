@@ -8,6 +8,8 @@ import SearchBar from "../../components/SearchBar";
 import FilterBar from "../../components/FilterBar";
 import Pagination from "../../components/Pagination";
 import SortBar from "../../components/SortBar";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import { deleteExpense } from "../../services/expense.service";
 
 import "./ExpenseList.css";
 
@@ -28,6 +30,11 @@ function ExpenseList() {
     sortBy: "createdAt",
     order: "desc",
 });
+const [selectedExpenseId, setSelectedExpenseId] = useState(null);
+
+const [deleteLoading, setDeleteLoading] = useState(false);
+
+const [dialogOpen, setDialogOpen] = useState(false);
 const [pagination, setPagination] = useState(null);
 
     useEffect(() => {
@@ -65,6 +72,42 @@ const [pagination, setPagination] = useState(null);
 
 }, [filters]);
 
+const handleDelete = async () => {
+
+    try {
+
+        setDeleteLoading(true);
+
+        await deleteExpense(selectedExpenseId);
+
+        setExpenses((previousExpenses) =>
+            previousExpenses.filter(
+                (expense) =>
+                    expense._id !== selectedExpenseId
+            )
+        );
+
+        setDialogOpen(false);
+
+        setSelectedExpenseId(null);
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to delete expense."
+
+        );
+
+    } finally {
+
+        setDeleteLoading(false);
+
+    }
+
+};
     if (loading) {
 
         return <h2>Loading...</h2>;
@@ -134,6 +177,7 @@ const [pagination, setPagination] = useState(null);
                         <th>Date</th>
                         <th>Status</th>
                         <th>Receipt</th>
+                        <th>Actions</th>
 
                     </tr>
 
@@ -180,15 +224,37 @@ const [pagination, setPagination] = useState(null);
                                 </td>
                                  <td>
 
-                                    <Link to={`/expenses/edit/${expense._id}`}>
+                                    <div className="actions">
 
-                                        <button>
+                                        <Link to={`/expenses/edit/${expense._id}`}>
 
-                                            Edit
+                                            <button className="edit-btn">
+
+                                                Edit
+
+                                            </button>
+
+                                        </Link>
+
+                                        <button
+
+                                            className="delete-btn"
+
+                                            onClick={() => {
+
+                                                setSelectedExpenseId(expense._id);
+
+                                                setDialogOpen(true);
+
+                                            }}
+
+                                        >
+
+                                            Delete
 
                                         </button>
 
-                                    </Link>
+                                    </div>
 
                                 </td>
 
@@ -201,6 +267,27 @@ const [pagination, setPagination] = useState(null);
                 </tbody>
 
             </table>
+            <ConfirmDialog
+
+                        open={dialogOpen}
+
+                        title="Delete Expense"
+
+                        message="Are you sure you want to delete this expense?"
+
+                        loading={deleteLoading}
+
+                        onConfirm={handleDelete}
+
+                        onCancel={() => {
+
+                            setDialogOpen(false);
+
+                            setSelectedExpenseId(null);
+
+                        }}
+
+                    />
 
         </div>
 

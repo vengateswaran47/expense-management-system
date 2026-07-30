@@ -124,3 +124,13 @@ export const updateExpense = async (expenseId, formData) => {
     return response.data;
 
 };
+
+export const deleteExpense = async (expenseId) => {
+
+    const response = await api.delete(
+        `/expenses/${expenseId}`
+    );
+
+    return response.data;
+
+};
