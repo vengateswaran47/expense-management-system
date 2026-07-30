@@ -1,13 +1,26 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { getExpenseForReview } from "../../services/manager.service";
+import {
+
+    getExpenseForReview,
+
+    approveExpense,
+
+    rejectExpense,
+
+} from "../../services/manager.service";
+
+import { useNavigate } from "react-router-dom";
 
 import "./ReviewExpense.css";
 
 function ReviewExpense() {
 
     const { expenseId } = useParams();
+    const navigate = useNavigate();
+
+    const [loadingAction, setLoadingAction] = useState(false);
 
     const [expense, setExpense] = useState(null);
 
@@ -60,6 +73,65 @@ function ReviewExpense() {
 
     }
 
+    const handleApprove = async () => {
+
+    try {
+
+        setLoadingAction(true);
+
+        await approveExpense(expenseId);
+
+        alert("Expense Approved Successfully");
+
+        navigate("/manager/expenses");
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Approval Failed"
+
+        );
+
+    } finally {
+
+        setLoadingAction(false);
+
+    }
+
+};
+
+const handleReject = async () => {
+
+    try {
+
+        setLoadingAction(true);
+
+        await rejectExpense(expenseId);
+
+        alert("Expense Rejected Successfully");
+
+        navigate("/manager/expenses");
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Rejection Failed"
+
+        );
+
+    } finally {
+
+        setLoadingAction(false);
+
+    }
+
+};
     return (
 
         <div className="review-expense">
@@ -87,6 +159,7 @@ function ReviewExpense() {
 
                 {
                     expense.receipt && (
+                        
 
                         <a
                             href={`http://localhost:5000${expense.receipt}`}
@@ -97,7 +170,39 @@ function ReviewExpense() {
                         </a>
 
                     )
+                    
                 }
+                <div className="action-buttons">
+
+                    <button
+
+                        className="approve-btn"
+
+                        onClick={handleApprove}
+
+                        disabled={loadingAction}
+
+                    >
+
+                        Approve
+
+                    </button>
+
+                    <button
+
+                        className="reject-btn"
+
+                        onClick={handleReject}
+
+                        disabled={loadingAction}
+
+                    >
+
+                        Reject
+
+                    </button>
+
+                </div>
 
             </div>
 

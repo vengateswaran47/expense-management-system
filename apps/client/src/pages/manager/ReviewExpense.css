@@ -23,3 +23,54 @@
     margin-bottom:15px;
 
 }
+.action-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:30px;
+
+}
+
+.approve-btn{
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 25px;
+
+    cursor:pointer;
+
+    border-radius:6px;
+
+}
+
+.reject-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 25px;
+
+    cursor:pointer;
+
+    border-radius:6px;
+
+}
+
+.approve-btn:disabled,
+
+.reject-btn:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}

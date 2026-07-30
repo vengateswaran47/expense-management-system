@@ -28,3 +28,27 @@ export const getExpenseForReview = async (expenseId) => {
     return response.data;
 
 };
+
+export const approveExpense = async (expenseId) => {
+
+    const response = await api.patch(
+
+        `/manager/expenses/${expenseId}/approve`
+
+    );
+
+    return response.data;
+
+};
+
+export const rejectExpense = async (expenseId) => {
+
+    const response = await api.patch(
+
+        `/manager/expenses/${expenseId}/reject`
+
+    );
+
+    return response.data;
+
+};
