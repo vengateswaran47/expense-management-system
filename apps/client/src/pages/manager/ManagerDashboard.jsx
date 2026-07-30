@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import ManagerSummaryCard from "../../components/ManagerSummaryCard";
-import { getManagerDashboard } from "../../services/manager.service";
+import { getDashboardSummary } from "../../services/manager.service";
 
 import "./ManagerDashboard.css";
 
@@ -21,7 +20,7 @@ function ManagerDashboard() {
             try {
 
                 const response =
-                    await getManagerDashboard();
+                    await getDashboardSummary();
 
                 setSummary(response.data);
 
@@ -69,22 +68,43 @@ function ManagerDashboard() {
 
             </h1>
 
-            <div className="summary-grid">
+            <div className="dashboard-cards">
 
-                <ManagerSummaryCard
-                    title="Submitted"
-                    value={summary.submitted}
-                />
+                <div className="dashboard-card">
 
-                <ManagerSummaryCard
-                    title="Approved"
-                    value={summary.approved}
-                />
+                    <h3>Submitted</h3>
 
-                <ManagerSummaryCard
-                    title="Rejected"
-                    value={summary.rejected}
-                />
+                    <h2>
+
+                        {summary.submittedExpenses}
+
+                    </h2>
+
+                </div>
+
+                <div className="dashboard-card">
+
+                    <h3>Approved</h3>
+
+                    <h2>
+
+                        {summary.approvedExpenses}
+
+                    </h2>
+
+                </div>
+
+                <div className="dashboard-card">
+
+                    <h3>Rejected</h3>
+
+                    <h2>
+
+                        {summary.rejectedExpenses}
+
+                    </h2>
+
+                </div>
 
             </div>
 

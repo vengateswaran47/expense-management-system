@@ -2,7 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { login } from "../../services/auth.service";
-import { saveToken } from "../../utils/auth";
+import {
+    saveToken,
+    saveUser,
+} from "../../utils/auth";
 
 import "./Login.css";
 
@@ -34,6 +37,8 @@ function Login() {
             });
 
             saveToken(response.data.token);
+
+            saveUser(response.data.user);
 
             const role = response.data.user.role;
 
