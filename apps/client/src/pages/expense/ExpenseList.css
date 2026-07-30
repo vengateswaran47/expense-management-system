@@ -222,3 +222,18 @@ th{
     cursor:not-allowed;
 
 }
+.receipt-link{
+
+    color:#2563eb;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+}
+
+.receipt-link:hover{
+
+    text-decoration:underline;
+
+}

@@ -262,15 +262,35 @@ const handleSubmitExpense = async (expenseId) => {
 
                                 <td>
 
-                                    {
+                                        {
 
-                                        expense.receipt
-                                        ? "Available"
-                                        : "No Receipt"
+                                            expense.receipt ? (
 
-                                    }
+                                                <a
 
-                                </td>
+                                                    href={`http://localhost:5000/${expense.receipt}`}
+
+                                                    target="_blank"
+
+                                                    rel="noopener noreferrer"
+
+                                                    className="receipt-link"
+
+                                                >
+
+                                                    View Receipt
+
+                                                </a>
+
+                                            ) : (
+
+                                                "No Receipt"
+
+                                            )
+
+                                        }
+
+                                    </td>
                                  <td>
 
                                         <div className="actions">
