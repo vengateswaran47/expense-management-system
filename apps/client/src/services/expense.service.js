@@ -22,3 +22,14 @@ export const getExpenses = async (filters = {}) => {
     return response.data;
 
 };
+
+export const createExpense = async (expenseData) => {
+
+    const response = await api.post(
+        "/expenses",
+        expenseData
+    );
+
+    return response.data;
+
+};

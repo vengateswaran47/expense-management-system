@@ -16,6 +16,7 @@ import MainLayout from "./layouts/MainLayout";
 import Dashboard from "./pages/employee/Dashboard";
 import CategoryList from "./pages/category/CategoryList";
 import ExpenseList from "./pages/expense/ExpenseList";
+import CreateExpense from "./pages/expense/CreateExpense";
 
 
 function App(){
@@ -69,6 +70,20 @@ function App(){
                         <ExpenseList />
                     </MainLayout>
                 </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/expenses/create"
+                element={
+                    <ProtectedRoute>
+
+                        <MainLayout>
+
+                            <CreateExpense />
+
+                        </MainLayout>
+
+                    </ProtectedRoute>
                 }
             />
 

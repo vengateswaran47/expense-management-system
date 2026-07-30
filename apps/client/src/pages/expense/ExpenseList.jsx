@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { getExpenses } from "../../services/expense.service";
 
@@ -90,6 +91,15 @@ const [pagination, setPagination] = useState(null);
                     })
                 }
             />
+            <Link to="/expenses/create">
+
+                <button>
+
+                    Create Expense
+
+                </button>
+
+            </Link>
            <FilterBar
                 filters={filters}
                 onFilterChange={(newFilters) =>
