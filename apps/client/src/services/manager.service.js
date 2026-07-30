@@ -19,3 +19,12 @@ export const getSubmittedExpenses = async () => {
     return response.data;
 
 };
+export const getExpenseForReview = async (expenseId) => {
+
+    const response = await api.get(
+        `/expenses/${expenseId}`
+    );
+
+    return response.data;
+
+};

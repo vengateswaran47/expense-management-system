@@ -1,0 +1,25 @@
+.review-expense{
+
+    padding:30px;
+
+}
+
+.review-card{
+
+    max-width:700px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:10px;
+
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+
+}
+
+.review-card p{
+
+    margin-bottom:15px;
+
+}
