@@ -6,6 +6,7 @@ import StatusBadge from "../../components/StatusBadge";
 import SearchBar from "../../components/SearchBar";
 import FilterBar from "../../components/FilterBar";
 import Pagination from "../../components/Pagination";
+import SortBar from "../../components/SortBar";
 
 import "./ExpenseList.css";
 
@@ -23,6 +24,8 @@ function ExpenseList() {
     startDate: "",
     endDate: "",
     page: 1,
+    sortBy: "createdAt",
+    order: "desc",
 });
 const [pagination, setPagination] = useState(null);
 
@@ -95,6 +98,10 @@ const [pagination, setPagination] = useState(null);
                         page: 1,
                     })
                 }
+            />
+            <SortBar
+                filters={filters}
+                onSortChange={setFilters}
             />
             <Pagination
                 pagination={pagination}
