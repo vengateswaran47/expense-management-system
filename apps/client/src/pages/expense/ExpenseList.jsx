@@ -5,6 +5,7 @@ import { getExpenses } from "../../services/expense.service";
 import StatusBadge from "../../components/StatusBadge";
 import SearchBar from "../../components/SearchBar";
 import FilterBar from "../../components/FilterBar";
+import Pagination from "../../components/Pagination";
 
 import "./ExpenseList.css";
 
@@ -21,7 +22,9 @@ function ExpenseList() {
     category: "",
     startDate: "",
     endDate: "",
+    page: 1,
 });
+const [pagination, setPagination] = useState(null);
 
     useEffect(() => {
 
@@ -34,6 +37,10 @@ function ExpenseList() {
             const response = await getExpenses(filters);
 
             setExpenses(response.data.expenses);
+
+            setPagination(
+                response.data.pagination
+            );
 
         } catch (err) {
 
@@ -76,12 +83,27 @@ function ExpenseList() {
                     setFilters({
                         ...filters,
                         search: value,
+                        page: 1,
                     })
                 }
             />
-            <FilterBar
+           <FilterBar
                 filters={filters}
-                onFilterChange={setFilters}
+                onFilterChange={(newFilters) =>
+                    setFilters({
+                        ...newFilters,
+                        page: 1,
+                    })
+                }
+            />
+            <Pagination
+                pagination={pagination}
+                onPageChange={(page) =>
+                    setFilters({
+                        ...filters,
+                        page,
+                    })
+                }
             />
             <table>
 
