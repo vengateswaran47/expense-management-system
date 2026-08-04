@@ -7,6 +7,8 @@ import {
 
     approveFinanceExpense,
 
+    rejectFinanceExpense,
+
 } from "../../services/finance.service";
 
 import "./FinanceReviewExpense.css";
@@ -90,6 +92,39 @@ function FinanceReviewExpense() {
             error.response?.data?.message ||
 
             "Approval failed."
+
+        );
+
+    } finally {
+
+        setLoadingAction(false);
+
+    }
+
+};
+const handleReject = async () => {
+
+    try {
+
+        setLoadingAction(true);
+
+        const response = await rejectFinanceExpense(
+            expenseId
+        );
+
+        setExpense(response.data);
+
+        setSuccessMessage(
+            "Expense rejected successfully."
+        );
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Rejection failed."
 
         );
 
@@ -228,19 +263,21 @@ function FinanceReviewExpense() {
 
                     <div className="action-buttons">
 
-                    <button
+                        <button
+                            className="approve-btn"
+                            onClick={handleApprove}
+                            disabled={loadingAction}
+                        >
+                            Approve
+                        </button>
 
-                    className="approve-btn"
-
-                    onClick={handleApprove}
-
-                    disabled={loadingAction}
-
-                    >
-
-                    Approve
-
-                    </button>
+                        <button
+                            className="reject-btn"
+                            onClick={handleReject}
+                            disabled={loadingAction}
+                        >
+                            Reject
+                        </button>
 
                     </div>
 

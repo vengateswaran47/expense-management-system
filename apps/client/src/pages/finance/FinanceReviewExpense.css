@@ -70,3 +70,28 @@
     font-weight:600;
 
 }
+.reject-btn{
+
+    background:#dc2626;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    margin-left:15px;
+
+}
+
+.reject-btn:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}

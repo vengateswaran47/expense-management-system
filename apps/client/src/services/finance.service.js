@@ -30,3 +30,14 @@ export const approveFinanceExpense = async (expenseId) => {
     return response.data;
 
 };
+export const rejectFinanceExpense = async (expenseId) => {
+
+    const response = await api.patch(
+
+        `/finance/expenses/${expenseId}/reject`
+
+    );
+
+    return response.data;
+
+};
