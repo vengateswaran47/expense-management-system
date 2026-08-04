@@ -21,9 +21,7 @@ export const getSubmittedExpenses = async () => {
 };
 export const getExpenseForReview = async (expenseId) => {
 
-    const response = await api.get(
-        `/expenses/${expenseId}`
-    );
+    const response = await api.get(`/manager/expenses/${expenseId}`);
 
     return response.data;
 

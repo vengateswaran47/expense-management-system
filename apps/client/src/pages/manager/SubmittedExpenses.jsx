@@ -22,7 +22,16 @@ function SubmittedExpenses() {
                 const response =
                     await getSubmittedExpenses();
 
-                setExpenses(response.data);
+                const submittedOnly =
+                    response.data.filter(
+
+                        expense =>
+
+                            expense.status === "Submitted"
+
+                    );
+
+                setExpenses(submittedOnly);
 
             } catch (error) {
 
@@ -67,18 +76,48 @@ function SubmittedExpenses() {
                 Submitted Expenses
 
             </h1>
+            {
 
-            <table>
+                expenses.length === 0 && (
+
+                <div className="empty-state">
+
+                <h2>
+
+                No Submitted Expenses
+
+                </h2>
+
+                <p>
+
+                There are currently no expenses waiting for your review.
+
+                </p>
+
+                </div>
+
+                )
+
+                }
+
+            {
+
+                expenses.length > 0 && (
+
+                <table>
 
                 <thead>
 
                     <tr>
 
                         <th>Employee</th>
+                        <th>Email</th>
                         <th>Title</th>
                         <th>Category</th>
                         <th>Amount</th>
+                        <th>Date</th>
                         <th>Status</th>
+                        <th>Receipt</th>
                         <th>Action</th>
 
                     </tr>
@@ -96,6 +135,11 @@ function SubmittedExpenses() {
                                 <td>
 
                                     {expense.employee?.fullName}
+
+                                </td>
+                                <td>
+
+                                {expense.employee?.email}
 
                                 </td>
 
@@ -116,12 +160,54 @@ function SubmittedExpenses() {
                                     ₹ {expense.amount}
 
                                 </td>
+                                <td>
+
+                                {
+
+                                new Date(
+
+                                expense.expenseDate
+
+                                ).toLocaleDateString()
+
+                                }
+
+                                </td>
 
                                 <td>
 
                                     {expense.status}
 
                                 </td>
+                                <td>
+
+                                    {
+
+                                    expense.receipt ? (
+
+                                    <a
+
+                                    href={`http://localhost:5000${expense.receipt}`}
+
+                                    target="_blank"
+
+                                    rel="noreferrer"
+
+                                    >
+
+                                    Open Receipt
+
+                                    </a>
+
+                                    ) : (
+
+                                    "No Receipt"
+
+                                    )
+
+                                    }
+
+                                    </td>
 
                                 <td>
 
@@ -148,6 +234,9 @@ function SubmittedExpenses() {
                 </tbody>
 
             </table>
+            )
+
+            }
 
         </div>
 

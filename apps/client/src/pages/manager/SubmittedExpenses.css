@@ -31,3 +31,36 @@
     background:#f8fafc;
 
 }
+.empty-state{
+
+    text-align:center;
+
+    padding:80px;
+
+    background:white;
+
+    border-radius:10px;
+
+    margin-top:30px;
+
+}
+
+.empty-state h2{
+
+    margin-bottom:10px;
+
+}
+
+.submitted-expenses a{
+
+    color:#2563eb;
+
+    text-decoration:none;
+
+}
+
+.submitted-expenses a:hover{
+
+    text-decoration:underline;
+
+}

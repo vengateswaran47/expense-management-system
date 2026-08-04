@@ -83,7 +83,17 @@ function ReviewExpense() {
 
         alert("Expense Approved Successfully");
 
-        navigate("/manager/expenses");
+        navigate(
+
+                "/manager/expenses",
+
+                {
+
+                    replace: true,
+
+                }
+
+            );
 
     } catch (error) {
 
@@ -172,6 +182,19 @@ const handleReject = async () => {
                     )
                     
                 }
+                {
+
+                    expense.status !== "Submitted" && (
+
+                        <p className="status-message">
+
+                            This expense has already been processed.
+
+                        </p>
+
+                    )
+
+                    }
                 <div className="action-buttons">
 
                     <button
@@ -180,7 +203,11 @@ const handleReject = async () => {
 
                         onClick={handleApprove}
 
-                        disabled={loadingAction}
+                       disabled={
+                            loadingAction ||
+
+                            expense.status !== "Submitted"
+                        }
 
                     >
 
@@ -194,7 +221,11 @@ const handleReject = async () => {
 
                         onClick={handleReject}
 
-                        disabled={loadingAction}
+                        disabled={
+                            loadingAction ||
+
+                            expense.status !== "Submitted"
+                        }
 
                     >
 
