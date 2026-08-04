@@ -9,3 +9,13 @@ export const getManagerApprovedExpenses = async () => {
     return response.data;
 
 };
+
+export const getFinanceExpense = async (expenseId) => {
+
+    const response = await api.get(
+        `/finance/expenses/${expenseId}`
+    );
+
+    return response.data;
+
+};
