@@ -22,6 +22,7 @@ import ManagerDashboard from "./pages/manager/ManagerDashboard";
 import SubmittedExpenses from "./pages/manager/SubmittedExpenses";
 import ReviewExpense from "./pages/manager/ReviewExpense";
 import FinanceDashboard from "./pages/finance/FinanceDashboard";
+import FinanceExpenseList from "./pages/finance/FinanceExpenseList";
 
 function App(){
 
@@ -146,6 +147,16 @@ function App(){
                     <ProtectedRoute allowedRoles={["Finance"]}>
                         <MainLayout>
                             <FinanceDashboard />
+                        </MainLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/finance/expenses"
+                element={
+                    <ProtectedRoute allowedRoles={["Finance"]}>
+                        <MainLayout>
+                            <FinanceExpenseList />
                         </MainLayout>
                     </ProtectedRoute>
                 }

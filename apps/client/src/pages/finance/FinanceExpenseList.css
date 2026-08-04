@@ -1,0 +1,46 @@
+.finance-expenses{
+
+    padding:30px;
+
+}
+
+.finance-expenses table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+.finance-expenses th,
+.finance-expenses td{
+
+    border:1px solid #e5e7eb;
+
+    padding:12px;
+
+    text-align:left;
+
+}
+
+.finance-expenses th{
+
+    background:#f8fafc;
+
+}
+
+.empty-state{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    padding:60px;
+
+    background:white;
+
+    border-radius:10px;
+
+}
