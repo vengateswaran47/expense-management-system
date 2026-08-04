@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { getFinanceExpense } from "../../services/finance.service";
+import {
+
+    getFinanceExpense,
+
+    approveFinanceExpense,
+
+} from "../../services/finance.service";
 
 import "./FinanceReviewExpense.css";
 
@@ -14,6 +20,9 @@ function FinanceReviewExpense() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const [loadingAction, setLoadingAction] = useState(false);
+
+    const [successMessage, setSuccessMessage] = useState("");
 
     useEffect(() => {
 
@@ -56,12 +65,60 @@ function FinanceReviewExpense() {
         return <h2>{error}</h2>;
 
     }
+    const handleApprove = async () => {
+
+    try {
+
+        setLoadingAction(true);
+
+        const response = await approveFinanceExpense(
+            expenseId
+        );
+
+        setExpense(response.data);
+
+        setSuccessMessage(
+
+            "Expense approved successfully."
+
+        );
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Approval failed."
+
+        );
+
+    } finally {
+
+        setLoadingAction(false);
+
+    }
+
+};
 
     return (
 
         <div className="finance-review">
 
             <h1>Finance Review</h1>
+                        {
+
+            successMessage && (
+
+            <div className="success-box">
+
+            {successMessage}
+
+            </div>
+
+            )
+
+            }
 
             <div className="review-card">
 
@@ -120,6 +177,19 @@ function FinanceReviewExpense() {
                     {expense.status}
 
                 </p>
+                {
+
+                    expense.status !== "Manager Approved" && (
+
+                    <p className="review-finished">
+
+                    This expense has already been reviewed by Finance.
+
+                    </p>
+
+                    )
+
+                    }
 
                 <p>
 
@@ -152,6 +222,31 @@ function FinanceReviewExpense() {
                     )
 
                 }
+                {
+
+                    expense.status === "Manager Approved" && (
+
+                    <div className="action-buttons">
+
+                    <button
+
+                    className="approve-btn"
+
+                    onClick={handleApprove}
+
+                    disabled={loadingAction}
+
+                    >
+
+                    Approve
+
+                    </button>
+
+                    </div>
+
+                    )
+
+                    }
 
             </div>
 
