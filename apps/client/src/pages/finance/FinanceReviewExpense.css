@@ -95,3 +95,26 @@
     cursor:not-allowed;
 
 }
+.reimburse-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 24px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+.reimburse-btn:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}

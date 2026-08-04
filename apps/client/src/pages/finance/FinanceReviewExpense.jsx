@@ -2,13 +2,10 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import {
-
     getFinanceExpense,
-
     approveFinanceExpense,
-
     rejectFinanceExpense,
-
+    reimburseExpense,
 } from "../../services/finance.service";
 
 import "./FinanceReviewExpense.css";
@@ -126,6 +123,36 @@ const handleReject = async () => {
 
             "Rejection failed."
 
+        );
+
+    } finally {
+
+        setLoadingAction(false);
+
+    }
+
+};
+const handleReimburse = async () => {
+
+    try {
+
+        setLoadingAction(true);
+
+        const response = await reimburseExpense(
+            expenseId
+        );
+
+        setExpense(response.data);
+
+        setSuccessMessage(
+            "Expense marked as reimbursed."
+        );
+
+    } catch (error) {
+
+        alert(
+            error.response?.data?.message ||
+            "Reimbursement failed."
         );
 
     } finally {
@@ -283,6 +310,25 @@ const handleReject = async () => {
 
                     )
 
+                    }
+                    {
+                        expense.status === "Finance Approved" && (
+
+                            <div className="action-buttons">
+
+                                <button
+                                    className="reimburse-btn"
+                                    onClick={handleReimburse}
+                                    disabled={loadingAction}
+                                >
+
+                                    Mark as Reimbursed
+
+                                </button>
+
+                            </div>
+
+                        )
                     }
 
             </div>
