@@ -8,6 +8,19 @@ const updateProfileSchema = Joi.object({
         .required(),
 
 });
+const changePasswordSchema = Joi.object({
+
+    currentPassword: Joi.string()
+        .required(),
+
+    newPassword: Joi.string()
+        .min(6)
+        .required(),
+
+    confirmPassword: Joi.string()
+        .required(),
+
+});
 const registerSchema = Joi.object({
     fullName: Joi.string().trim().min(3).max(50).required(),
 
@@ -34,5 +47,7 @@ module.exports = {
     loginSchema,
 
     updateProfileSchema,
+
+    changePasswordSchema,
 
 };

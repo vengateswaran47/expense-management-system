@@ -9,6 +9,8 @@ const {
 
     updateProfile,
 
+    changePassword,
+
 } = require("./service");
 
 const {
@@ -18,6 +20,8 @@ const {
     loginSchema,
 
     updateProfileSchema,
+
+    changePasswordSchema,
 
 } = require("./validation");
 
@@ -152,6 +156,71 @@ const editProfile = async (
     }
 
 };
+const updatePassword = async (
+
+    req,
+
+    res,
+
+    next
+
+) => {
+
+    const { error } =
+
+        changePasswordSchema.validate(
+
+            req.body
+
+        );
+
+    if (error) {
+
+        return res.status(400).json(
+
+            new ApiResponse(
+
+                false,
+
+                error.details[0].message
+
+            )
+
+        );
+
+    }
+
+    try {
+
+        await changePassword(
+
+            req.user.userId,
+
+            req.body
+
+        );
+
+        res.status(200).json(
+
+            new ApiResponse(
+
+                true,
+
+                "Password changed successfully",
+
+                null
+
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
 
 module.exports = {
 
@@ -162,5 +231,7 @@ module.exports = {
     getProfile,
 
     editProfile,
+
+    updatePassword,
 
 };

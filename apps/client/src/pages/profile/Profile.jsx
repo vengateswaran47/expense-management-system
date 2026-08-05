@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
     getProfile,
     updateProfile,
+    changePassword,
 } from "../../services/auth.service";
 
 import "./Profile.css";
@@ -11,6 +12,21 @@ function Profile() {
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
     const [editing, setEditing] = useState(false);
+    const [
+
+    passwordData,
+
+    setPasswordData
+
+] = useState({
+
+    currentPassword: "",
+
+    newPassword: "",
+
+    confirmPassword: "",
+
+});
 
     useEffect(() => {
 
@@ -101,6 +117,94 @@ function Profile() {
                     </p>
 
                 </div>
+                <hr />
+
+                    <h3>Change Password</h3>
+
+                    <input
+                        type="password"
+                        placeholder="Current Password"
+                        value={passwordData.currentPassword}
+                        onChange={(e)=>
+
+                            setPasswordData({
+
+                                ...passwordData,
+
+                                currentPassword:e.target.value
+
+                            })
+
+                        }
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="New Password"
+                        value={passwordData.newPassword}
+                        onChange={(e)=>
+
+                            setPasswordData({
+
+                                ...passwordData,
+
+                                newPassword:e.target.value
+
+                            })
+
+                        }
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Confirm Password"
+                        value={passwordData.confirmPassword}
+                        onChange={(e)=>
+
+                            setPasswordData({
+
+                                ...passwordData,
+
+                                confirmPassword:e.target.value
+
+                            })
+
+                        }
+                    />
+
+                    <button
+
+                    onClick={async()=>{
+
+                        await changePassword(
+
+                            passwordData
+
+                        );
+
+                        alert(
+
+                            "Password changed successfully"
+
+                        );
+
+                        setPasswordData({
+
+                            currentPassword:"",
+
+                            newPassword:"",
+
+                            confirmPassword:"",
+
+                        });
+
+                    }}
+
+                    >
+
+                    Change Password
+
+                    </button>
 
                 {
                     editing ?

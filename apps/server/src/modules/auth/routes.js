@@ -2,7 +2,7 @@ const express = require("express");
 const authenticate = require("../../middlewares/auth.middleware");
 const authorize = require("../../middlewares/authorize.middleware");
 
-const { register, login, getProfile,editProfile } = require("./controller");
+const { register, login, getProfile,editProfile,updatePassword } = require("./controller");
 
 const router = express.Router();
 
@@ -26,6 +26,15 @@ router.put(
     authenticate,
 
     editProfile
+
+);
+router.put(
+
+    "/change-password",
+
+    authenticate,
+
+    updatePassword
 
 );
 

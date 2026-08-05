@@ -111,7 +111,87 @@ const updateProfile = async (
     };
 
 };
+const changePassword = async (
 
+    userId,
+
+    passwordData
+
+) => {
+
+    const {
+
+        currentPassword,
+
+        newPassword,
+
+        confirmPassword,
+
+    } = passwordData;
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+
+        throw new AppError(
+
+            "User not found",
+
+            404
+
+        );
+
+    }
+
+    const matched = await bcrypt.compare(
+
+        currentPassword,
+
+        user.password
+
+    );
+
+    if (!matched) {
+
+        throw new AppError(
+
+            "Current password is incorrect",
+
+            400
+
+        );
+
+    }
+
+    if (
+
+        newPassword !==
+
+        confirmPassword
+
+    ) {
+
+        throw new AppError(
+
+            "Passwords do not match",
+
+            400
+
+        );
+
+    }
+
+    user.password = await bcrypt.hash(
+
+        newPassword,
+
+        10
+
+    );
+
+    await user.save();
+
+};
 module.exports = {
 
     registerUser,
@@ -121,5 +201,7 @@ module.exports = {
     getProfile,
 
     updateProfile,
+
+    changePassword,
 
 };
