@@ -4,8 +4,96 @@
 
 }
 
-.user-management h1{
+.users-table{
 
-    margin-bottom:10px;
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:25px;
+
+    background:#ffffff;
+
+}
+
+.users-table th{
+
+    background:#1e293b;
+
+    color:white;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+.users-table td{
+
+    padding:14px;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.users-table tr:hover{
+
+    background:#f8fafc;
+
+}
+
+.profile-image{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.profile-placeholder{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:bold;
+
+}
+
+.users-table button{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 14px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+}
+
+.users-table button:hover{
+
+    background:#1d4ed8;
 
 }

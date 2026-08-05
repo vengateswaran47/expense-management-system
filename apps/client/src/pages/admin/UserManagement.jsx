@@ -72,11 +72,119 @@ function UserManagement() {
 
             </p>
 
-            <pre>
+            <table className="users-table">
 
-                {JSON.stringify(users, null, 2)}
+    <thead>
 
-            </pre>
+        <tr>
+
+            <th>Profile</th>
+
+            <th>Full Name</th>
+
+            <th>Email</th>
+
+            <th>Role</th>
+
+            <th>Status</th>
+
+            <th>Created At</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {
+
+            users.map((user) => (
+
+                <tr key={user._id}>
+
+                    <td>
+
+                        {
+
+                            user.profileImage ? (
+
+                                <img
+
+                                    src={user.profileImage}
+
+                                    alt={user.fullName}
+
+                                    className="profile-image"
+
+                                />
+
+                            ) : (
+
+                                <div className="profile-placeholder">
+
+                                    {user.fullName.charAt(0).toUpperCase()}
+
+                                </div>
+
+                            )
+
+                        }
+
+                    </td>
+
+                    <td>{user.fullName}</td>
+
+                    <td>{user.email}</td>
+
+                    <td>{user.role}</td>
+
+                    <td>
+
+                        {
+
+                            user.isActive
+
+                                ? "Active"
+
+                                : "Inactive"
+
+                        }
+
+                    </td>
+
+                    <td>
+
+                        {
+
+                            new Date(user.createdAt)
+
+                                .toLocaleDateString()
+
+                        }
+
+                    </td>
+
+                    <td>
+
+                        <button>
+
+                            View
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            ))
+
+        }
+
+    </tbody>
+
+</table>
 
         </div>
 
