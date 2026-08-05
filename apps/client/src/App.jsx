@@ -25,6 +25,8 @@ import FinanceDashboard from "./pages/finance/FinanceDashboard";
 import FinanceExpenseList from "./pages/finance/FinanceExpenseList";
 import FinanceReviewExpense from "./pages/finance/FinanceReviewExpense";
 import Profile from "./pages/profile/Profile";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import UserManagement from "./pages/admin/UserManagement";
 
 function App(){
 
@@ -181,6 +183,35 @@ function App(){
                         <MainLayout>
 
                             <Profile />
+
+                        </MainLayout>
+
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/admin"
+                element={
+                    <ProtectedRoute
+                        allowedRoles={["Admin"]}
+                    >
+                        <MainLayout>
+
+                            <AdminDashboard />
+
+                        </MainLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/admin/users"
+                element={
+                    <ProtectedRoute
+                        allowedRoles={["Admin"]}
+                    >
+                        <MainLayout>
+
+                            <UserManagement />
 
                         </MainLayout>
 

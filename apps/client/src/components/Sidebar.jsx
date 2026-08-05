@@ -78,6 +78,11 @@ function Sidebar() {
                         <NavLink to="/categories">
                             Categories
                         </NavLink>
+                        <NavLink to="/admin/users">
+
+                            User Management
+
+                        </NavLink>
                     </>
                 )
             }
