@@ -10,6 +10,7 @@ const {
     updateProfile,
 
     changePassword,
+    uploadProfileImage,
 
 } = require("./service");
 
@@ -221,6 +222,37 @@ const updatePassword = async (
     }
 
 };
+const uploadProfilePicture = async (
+    req,
+    res,
+    next
+) => {
+
+    try {
+
+        const user =
+            await uploadProfileImage(
+                req.user.userId,
+                req.file
+            );
+
+        res.status(200).json(
+
+            new ApiResponse(
+                true,
+                "Profile image uploaded successfully",
+                user
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
 
 module.exports = {
 
@@ -233,5 +265,6 @@ module.exports = {
     editProfile,
 
     updatePassword,
+    uploadProfilePicture,
 
 };

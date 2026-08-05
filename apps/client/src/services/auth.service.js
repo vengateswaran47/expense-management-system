@@ -51,3 +51,28 @@ export const changePassword = async (
     return response.data;
 
 };
+export const uploadProfileImage =
+async (formData) => {
+
+    const response = await api.put(
+
+        "/auth/profile/image",
+
+        formData,
+
+        {
+
+            headers: {
+
+                "Content-Type":
+                    "multipart/form-data",
+
+            },
+
+        }
+
+    );
+
+    return response.data;
+
+};

@@ -3,6 +3,7 @@ import {
     getProfile,
     updateProfile,
     changePassword,
+    uploadProfileImage,
 } from "../../services/auth.service";
 
 import "./Profile.css";
@@ -61,6 +62,28 @@ function Profile() {
     if (!profile) {
         return <h2>Profile not found.</h2>;
     }
+    const handleImageUpload =
+            async (event) => {
+
+                const formData =
+                    new FormData();
+
+                formData.append(
+
+                    "profileImage",
+
+                    event.target.files[0]
+
+                );
+
+                const response =
+                    await uploadProfileImage(
+                        formData
+                    );
+
+                setProfile(response.data);
+
+            };
 
     return (
 
@@ -69,8 +92,34 @@ function Profile() {
             <div className="profile-card">
 
                 <div className="profile-avatar">
-                    👤
+
+                    {
+
+                        profile.profileImage ?
+
+                        <img
+                            src={`http://localhost:5000/${profile.profileImage}`}
+                            alt="Profile"
+                            className="avatar-image"
+                        />
+
+                        :
+
+                        "👤"
+
+                    }
+
                 </div>
+
+                <input
+
+                    type="file"
+
+                    accept="image/*"
+
+                    onChange={handleImageUpload}
+
+                />
 
                 {
                     editing ?

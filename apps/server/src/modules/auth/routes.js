@@ -1,8 +1,10 @@
 const express = require("express");
 const authenticate = require("../../middlewares/auth.middleware");
 const authorize = require("../../middlewares/authorize.middleware");
+const upload =
+require("../../middlewares/upload.middleware");
 
-const { register, login, getProfile,editProfile,updatePassword } = require("./controller");
+const { register, login, getProfile,editProfile,updatePassword, uploadProfilePicture } = require("./controller");
 
 const router = express.Router();
 
@@ -36,6 +38,12 @@ router.put(
 
     updatePassword
 
+);
+router.put(
+    "/profile/image",
+    authenticate,
+    upload.single("profileImage"),
+    uploadProfilePicture
 );
 
 module.exports = router;

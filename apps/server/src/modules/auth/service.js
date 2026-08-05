@@ -192,6 +192,29 @@ const changePassword = async (
     await user.save();
 
 };
+const uploadProfileImage = async (
+    userId,
+    file
+) => {
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+
+        throw new AppError(
+            "User not found",
+            404
+        );
+
+    }
+
+    user.profileImage = file.path;
+
+    await user.save();
+
+    return user;
+
+};
 module.exports = {
 
     registerUser,
@@ -203,5 +226,7 @@ module.exports = {
     updateProfile,
 
     changePassword,
+
+    uploadProfileImage,
 
 };
