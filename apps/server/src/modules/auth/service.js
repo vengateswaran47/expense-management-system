@@ -39,6 +39,7 @@ const loginUser = async (email, password) => {
     }
 );
 
+
 return {
     token,
     user: {
@@ -50,8 +51,26 @@ return {
 },
 };
 };
+const getProfile = async (userId) => {
+
+    const user = await User.findById(userId)
+        .select("-password");
+
+    if (!user) {
+
+        throw new AppError(
+            "User not found",
+            404
+        );
+
+    }
+
+    return user;
+
+};
 
 module.exports = {
     registerUser,
     loginUser,
+    getProfile,
 };

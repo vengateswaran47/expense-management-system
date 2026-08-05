@@ -6,6 +6,7 @@ const {
     reject,
     reimburse,
     dashboard,
+    getExpense
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -24,6 +25,12 @@ router.get(
     authenticate,
     authorize("Finance"),
     getManagerApproved
+);
+router.get(
+    "/expenses/:expenseId",
+    authenticate,
+    authorize("Finance"),
+    getExpense
 );
 router.patch(
     "/expenses/:expenseId/approve",

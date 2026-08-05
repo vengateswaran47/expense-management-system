@@ -1,9 +1,13 @@
-const { registerUser, loginUser } = require("./service");
 const ApiResponse = require("../../common/responses/apiResponse");
 const {
-    registerSchema,
-    loginSchema,
-} = require("./validation");
+    registerUser,
+    loginUser,
+    getProfile: getProfileService,
+} = require("./service");
+
+const {registerSchema,
+    loginSchema,}=require("./validation");
+
 
 const register = async (req, res, next) => {
     const { error } = registerSchema.validate(req.body);
@@ -46,13 +50,29 @@ if (error) {
 };
 
 const getProfile = async (req, res, next) => {
+
     try {
-        res.status(200).json(
-            new ApiResponse(true, "Profile fetched successfully", req.user)
+
+        const user = await getProfileService(
+            req.user.userId
         );
+
+        res.status(200).json(
+
+            new ApiResponse(
+                true,
+                "Profile fetched successfully",
+                user
+            )
+
+        );
+
     } catch (error) {
+
         next(error);
+
     }
+
 };
 
 module.exports = {

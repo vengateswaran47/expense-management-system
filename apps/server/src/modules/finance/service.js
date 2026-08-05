@@ -94,8 +94,27 @@ const getDashboardStats = async () => {
         reimbursedExpenses,
     };
 }; 
+const getExpenseForFinance = async (expenseId) => {
+
+    const expense = await Expense.findById(expenseId)
+        .populate("employee", "fullName email")
+        .populate("category", "name");
+
+    if (!expense) {
+
+        throw new AppError(
+            "Expense not found",
+            404
+        );
+
+    }
+
+    return expense;
+
+};
 module.exports = {
     getManagerApprovedExpenses,
+    getExpenseForFinance,
     approveExpense,
     rejectExpense,
     reimburseExpense,

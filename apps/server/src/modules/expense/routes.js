@@ -24,7 +24,12 @@ router.get(
 );
 router.patch("/:expenseId/submit", authenticate, submit);
 router.get("/:expenseId", authenticate, getExpenseByIdHandler);
-router.put("/:expenseId", authenticate, update);
+router.put(
+    "/:expenseId",
+    authenticate,
+    upload.single("receipt"),
+    update
+);
 router.delete("/:expenseId", authenticate, remove);
 
 

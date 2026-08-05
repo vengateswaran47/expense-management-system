@@ -49,10 +49,15 @@ const update = async (req, res, next) => {
         }
 
         const expense = await updateExpense(
-            req.params.expenseId,
-            req.user.userId,
-            req.body
-        );
+    req.params.expenseId,
+    req.user.userId,
+    {
+        ...req.body,
+        receipt: req.file
+            ? req.file.path
+            : undefined,
+    }
+);
 
         res.status(200).json(
             new ApiResponse(
