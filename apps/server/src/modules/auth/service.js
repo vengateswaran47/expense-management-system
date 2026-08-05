@@ -68,9 +68,58 @@ const getProfile = async (userId) => {
     return user;
 
 };
+const updateProfile = async (
+
+    userId,
+
+    profileData
+
+) => {
+
+    const user = await User.findById(userId);
+
+    if (!user) {
+
+        throw new AppError(
+
+            "User not found",
+
+            404
+
+        );
+
+    }
+
+    user.fullName = profileData.fullName;
+
+    await user.save();
+
+    return {
+
+        id: user._id,
+
+        fullName: user.fullName,
+
+        email: user.email,
+
+        role: user.role,
+
+        isActive: user.isActive,
+
+        createdAt: user.createdAt,
+
+    };
+
+};
 
 module.exports = {
+
     registerUser,
+
     loginUser,
+
     getProfile,
+
+    updateProfile,
+
 };

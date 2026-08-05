@@ -1,12 +1,25 @@
 const ApiResponse = require("../../common/responses/apiResponse");
 const {
+
     registerUser,
+
     loginUser,
+
     getProfile: getProfileService,
+
+    updateProfile,
+
 } = require("./service");
 
-const {registerSchema,
-    loginSchema,}=require("./validation");
+const {
+
+    registerSchema,
+
+    loginSchema,
+
+    updateProfileSchema,
+
+} = require("./validation");
 
 
 const register = async (req, res, next) => {
@@ -74,9 +87,80 @@ const getProfile = async (req, res, next) => {
     }
 
 };
+const editProfile = async (
+
+    req,
+
+    res,
+
+    next
+
+) => {
+
+    const { error } =
+
+        updateProfileSchema.validate(
+
+            req.body
+
+        );
+
+    if (error) {
+
+        return res.status(400).json(
+
+            new ApiResponse(
+
+                false,
+
+                error.details[0].message
+
+            )
+
+        );
+
+    }
+
+    try {
+
+        const user = await updateProfile(
+
+            req.user.userId,
+
+            req.body
+
+        );
+
+        res.status(200).json(
+
+            new ApiResponse(
+
+                true,
+
+                "Profile updated successfully",
+
+                user
+
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
 
 module.exports = {
+
     register,
+
     login,
+
     getProfile,
+
+    editProfile,
+
 };

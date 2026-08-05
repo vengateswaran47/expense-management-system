@@ -2,7 +2,7 @@ const express = require("express");
 const authenticate = require("../../middlewares/auth.middleware");
 const authorize = require("../../middlewares/authorize.middleware");
 
-const { register, login, getProfile } = require("./controller");
+const { register, login, getProfile,editProfile } = require("./controller");
 
 const router = express.Router();
 
@@ -18,6 +18,15 @@ router.get(
             new ApiResponse(true, "Welcome Admin")
         );
     }
+);
+router.put(
+
+    "/profile",
+
+    authenticate,
+
+    editProfile
+
 );
 
 module.exports = router;

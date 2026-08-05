@@ -1,5 +1,13 @@
 const Joi = require("joi");
+const updateProfileSchema = Joi.object({
 
+    fullName: Joi.string()
+        .trim()
+        .min(3)
+        .max(100)
+        .required(),
+
+});
 const registerSchema = Joi.object({
     fullName: Joi.string().trim().min(3).max(50).required(),
 
@@ -18,7 +26,13 @@ const loginSchema = Joi.object({
     password: Joi.string().required(),
 });
 
+
 module.exports = {
+
     registerSchema,
+
     loginSchema,
+
+    updateProfileSchema,
+
 };
