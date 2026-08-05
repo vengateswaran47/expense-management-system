@@ -24,6 +24,7 @@ import ReviewExpense from "./pages/manager/ReviewExpense";
 import FinanceDashboard from "./pages/finance/FinanceDashboard";
 import FinanceExpenseList from "./pages/finance/FinanceExpenseList";
 import FinanceReviewExpense from "./pages/finance/FinanceReviewExpense";
+import Profile from "./pages/profile/Profile";
 
 function App(){
 
@@ -169,6 +170,20 @@ function App(){
                         <MainLayout>
                             <FinanceReviewExpense />
                         </MainLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/profile"
+                element={
+                    <ProtectedRoute>
+
+                        <MainLayout>
+
+                            <Profile />
+
+                        </MainLayout>
+
                     </ProtectedRoute>
                 }
             />

@@ -81,6 +81,11 @@ function Sidebar() {
                     </>
                 )
             }
+            <NavLink to="/profile">
+
+                Profile
+
+            </NavLink>
 
         </aside>
 
