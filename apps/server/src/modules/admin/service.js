@@ -1,4 +1,5 @@
 const User = require("../auth/model");
+const bcrypt = require("bcrypt");
 const AppError = require("../../common/errors/AppError");
 const Expense = require("../expense/model");
 const Category = require("../category/model");
@@ -130,6 +131,43 @@ const createUser = async (userData) => {
     };
 
 };
+const resetUserPassword = async (
+
+    userId,
+
+    password
+
+) => {
+
+    const user = await User.findById(
+
+        userId
+
+    );
+
+    if (!user) {
+
+        throw new Error(
+
+            "User not found."
+
+        );
+
+    }
+
+    user.password = await bcrypt.hash(
+
+        password,
+
+        10
+
+    );
+
+    await user.save();
+
+    return user;
+
+};
 
 module.exports = {
     getAllUsers,
@@ -138,4 +176,5 @@ module.exports = {
     updateUserStatus,
     getDashboardStats,
     createUser,
+    resetUserPassword,
 };
