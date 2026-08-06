@@ -7,6 +7,7 @@ const {
     updateStatus,
     dashboard,
     create,
+    resetPassword,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -52,5 +53,11 @@ router.patch(
     authenticate,
     authorize("Admin"),
     updateStatus
+);
+router.patch(
+    "/users/:userId/reset-password",
+    authenticate,
+    authorize("Admin"),
+    resetPassword
 );
 module.exports = router;
