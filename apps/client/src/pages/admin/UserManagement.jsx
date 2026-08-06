@@ -7,6 +7,8 @@ import {
 
     activateUser,
 
+    deactivateUser,
+
 } from "../../services/user.service";
 
 import "./UserManagement.css";
@@ -127,6 +129,29 @@ const handleActivate = async (userId) => {
             error.response?.data?.message ||
 
             "Failed to activate user."
+
+        );
+
+    }
+
+};
+const handleDeactivate = async (userId) => {
+
+    try {
+
+        await deactivateUser(userId);
+
+        const response = await getUsers();
+
+        setUsers(response.data);
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to deactivate user."
 
         );
 
@@ -371,7 +396,25 @@ const handleActivate = async (userId) => {
 
                             {
 
-                                !user.isActive && (
+                                user.isActive ? (
+
+                                    <button
+
+                                        className="deactivate-btn"
+
+                                        onClick={() =>
+
+                                            handleDeactivate(user._id)
+
+                                        }
+
+                                    >
+
+                                        Deactivate
+
+                                    </button>
+
+                                ) : (
 
                                     <button
 
@@ -394,7 +437,6 @@ const handleActivate = async (userId) => {
                             }
 
                         </div>
-
                         </Link>
 
                     </td>

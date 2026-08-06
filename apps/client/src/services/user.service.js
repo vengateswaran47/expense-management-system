@@ -33,3 +33,18 @@ export const activateUser = async (userId) => {
     return response.data;
 
 };
+export const deactivateUser = async (userId) => {
+
+    const response = await api.patch(
+
+        `/admin/users/${userId}/status`,
+
+        {
+            isActive: false,
+        }
+
+    );
+
+    return response.data;
+
+};

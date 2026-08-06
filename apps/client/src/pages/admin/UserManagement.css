@@ -216,3 +216,16 @@
     background:#15803d !important;
 
 }
+.deactivate-btn{
+
+    background:#dc2626 !important;
+
+    color:white;
+
+}
+
+.deactivate-btn:hover{
+
+    background:#b91c1c !important;
+
+}
