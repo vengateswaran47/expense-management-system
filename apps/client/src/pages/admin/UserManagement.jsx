@@ -10,6 +10,9 @@ function UserManagement() {
     const [searchTerm, setSearchTerm] = useState("");
     const [roleFilter, setRoleFilter] = useState("All");
     const [statusFilter, setStatusFilter] = useState("All");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const USERS_PER_PAGE = 5;
 
     const [loading, setLoading] = useState(true);
 
@@ -83,6 +86,23 @@ function UserManagement() {
     );
 
 });
+const totalPages = Math.ceil(
+
+    filteredUsers.length / USERS_PER_PAGE
+
+);
+
+const startIndex =
+
+    (currentPage - 1) * USERS_PER_PAGE;
+
+const paginatedUsers = filteredUsers.slice(
+
+    startIndex,
+
+    startIndex + USERS_PER_PAGE
+
+);
 
     if (loading) {
 
@@ -115,7 +135,13 @@ function UserManagement() {
 
                     value={searchTerm}
 
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onChange={(e) => {
+
+                        setSearchTerm(e.target.value);
+
+                        setCurrentPage(1);
+
+                    }}
 
                 />
 
@@ -123,11 +149,13 @@ function UserManagement() {
 
                     value={roleFilter}
 
-                    onChange={(e) =>
+                    onChange={(e) => {
 
-                        setRoleFilter(e.target.value)
+                        setRoleFilter(e.target.value);
 
-                    }
+                        setCurrentPage(1);
+
+                    }}
 
                 >
 
@@ -167,11 +195,13 @@ function UserManagement() {
 
                     value={statusFilter}
 
-                    onChange={(e) =>
+                    onChange={(e) => {
 
-                        setStatusFilter(e.target.value)
+                        setStatusFilter(e.target.value);
 
-                    }
+                        setCurrentPage(1);
+
+                    }}
 
                 >
 
@@ -231,7 +261,7 @@ function UserManagement() {
 
         {
 
-            filteredUsers.map((user) => (
+            paginatedUsers.map((user) => (
 
                 <tr key={user._id}>
 
@@ -316,6 +346,91 @@ function UserManagement() {
     </tbody>
 
 </table>
+<div className="pagination">
+
+    <button
+
+        disabled={currentPage === 1}
+
+        onClick={() =>
+
+            setCurrentPage(currentPage - 1)
+
+        }
+
+    >
+
+        Previous
+
+    </button>
+
+    {
+
+        Array.from(
+
+            {
+
+                length: totalPages,
+
+            },
+
+            (_, index) => (
+
+                <button
+
+                    key={index}
+
+                    className={
+
+                        currentPage === index + 1
+
+                            ? "active-page"
+
+                            : ""
+
+                    }
+
+                    onClick={() =>
+
+                        setCurrentPage(index + 1)
+
+                    }
+
+                >
+
+                    {index + 1}
+
+                </button>
+
+            )
+
+        )
+
+    }
+
+    <button
+
+        disabled={
+
+            currentPage === totalPages ||
+
+            totalPages === 0
+
+        }
+
+        onClick={() =>
+
+            setCurrentPage(currentPage + 1)
+
+        }
+
+    >
+
+        Next
+
+    </button>
+
+</div>
 
         </div>
 
