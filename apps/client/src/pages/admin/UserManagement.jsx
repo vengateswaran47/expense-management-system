@@ -11,6 +11,8 @@ import {
 
     updateUserRole,
 
+    createUser,
+
 } from "../../services/user.service";
 
 import "./UserManagement.css";
@@ -28,6 +30,19 @@ function UserManagement() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const [showCreateForm, setShowCreateForm] = useState(false);
+
+const [newUser, setNewUser] = useState({
+
+    fullName: "",
+
+    email: "",
+
+    password: "",
+
+    role: "Employee",
+
+});
     const currentUser = JSON.parse(
     localStorage.getItem("loggedInUser")
 );
@@ -321,6 +336,178 @@ const handleRoleChange = async (userId, role) => {
                 Total Users : {users.length}
 
             </p>
+            <div className="user-management-header">
+
+                <button
+
+                    className="add-user-btn"
+
+                    onClick={() =>
+
+                        setShowCreateForm(true)
+
+                    }
+
+                >
+
+                    + Add User
+
+                </button>
+
+            </div>
+            {
+
+                    showCreateForm && (
+
+                        <div className="create-user-form">
+
+                            <h2>
+
+                                Create User
+
+                            </h2>
+
+                            <input
+
+                                type="text"
+
+                                placeholder="Full Name"
+
+                                value={newUser.fullName}
+
+                                onChange={(e) =>
+
+                                    setNewUser({
+
+                                        ...newUser,
+
+                                        fullName: e.target.value,
+
+                                    })
+
+                                }
+
+                            />
+
+                            <input
+
+                                type="email"
+
+                                placeholder="Email"
+
+                                value={newUser.email}
+
+                                onChange={(e) =>
+
+                                    setNewUser({
+
+                                        ...newUser,
+
+                                        email: e.target.value,
+
+                                    })
+
+                                }
+
+                            />
+
+                            <input
+
+                                type="password"
+
+                                placeholder="Password"
+
+                                value={newUser.password}
+
+                                onChange={(e) =>
+
+                                    setNewUser({
+
+                                        ...newUser,
+
+                                        password: e.target.value,
+
+                                    })
+
+                                }
+
+                            />
+
+                            <select
+
+                                value={newUser.role}
+
+                                onChange={(e) =>
+
+                                    setNewUser({
+
+                                        ...newUser,
+
+                                        role: e.target.value,
+
+                                    })
+
+                                }
+
+                            >
+
+                                <option value="Employee">
+
+                                    Employee
+
+                                </option>
+
+                                <option value="Manager">
+
+                                    Manager
+
+                                </option>
+
+                                <option value="Finance">
+
+                                    Finance
+
+                                </option>
+
+                                <option value="Admin">
+
+                                    Admin
+
+                                </option>
+
+                            </select>
+
+                            <div className="create-user-buttons">
+
+                                <button>
+
+                                    Create User
+
+                                </button>
+
+                                <button
+
+                                    type="button"
+
+                                    onClick={() =>
+
+                                        setShowCreateForm(false)
+
+                                    }
+
+                                >
+
+                                    Cancel
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    )
+
+                }
 
             <table className="users-table">
 
