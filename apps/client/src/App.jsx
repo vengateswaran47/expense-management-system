@@ -27,6 +27,7 @@ import FinanceReviewExpense from "./pages/finance/FinanceReviewExpense";
 import Profile from "./pages/profile/Profile";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import UserManagement from "./pages/admin/UserManagement";
+import UserDetails from "./pages/admin/UserDetails";
 
 function App(){
 
@@ -212,6 +213,21 @@ function App(){
                         <MainLayout>
 
                             <UserManagement />
+
+                        </MainLayout>
+
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/admin/users/:userId"
+                element={
+                    <ProtectedRoute
+                        allowedRoles={["Admin"]}
+                    >
+                        <MainLayout>
+
+                            <UserDetails />
 
                         </MainLayout>
 

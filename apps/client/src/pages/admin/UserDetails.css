@@ -1,0 +1,79 @@
+.user-details{
+
+    padding:30px;
+
+}
+
+.details-card{
+
+    background:#ffffff;
+
+    border-radius:10px;
+
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+
+    padding:30px;
+
+    display:flex;
+
+    gap:30px;
+
+    align-items:center;
+
+    margin-top:20px;
+
+}
+
+.profile-section{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.details-image{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.details-placeholder{
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:48px;
+
+    font-weight:bold;
+
+}
+
+.details-content p{
+
+    margin-bottom:15px;
+
+    font-size:16px;
+
+}

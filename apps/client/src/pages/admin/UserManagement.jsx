@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { getUsers } from "../../services/user.service";
 
@@ -329,11 +330,15 @@ const paginatedUsers = filteredUsers.slice(
 
                     <td>
 
-                        <button>
+                        <Link to={`/admin/users/${user._id}`}>
 
-                            View
+                            <button>
 
-                        </button>
+                                View
+
+                            </button>
+
+                        </Link>
 
                     </td>
 
