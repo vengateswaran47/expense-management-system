@@ -7,6 +7,7 @@ import "./UserManagement.css";
 function UserManagement() {
 
     const [users, setUsers] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
 
     const [loading, setLoading] = useState(true);
 
@@ -43,6 +44,25 @@ function UserManagement() {
         fetchUsers();
 
     }, []);
+    const filteredUsers = users.filter((user) => {
+
+    const keyword = searchTerm.trim().toLowerCase();
+
+    if (keyword === "") {
+
+        return true;
+
+    }
+
+    return (
+
+        user.fullName.toLowerCase().includes(keyword) ||
+
+        user.email.toLowerCase().includes(keyword)
+
+    );
+
+});
 
     if (loading) {
 
@@ -65,6 +85,21 @@ function UserManagement() {
                 User Management
 
             </h1>
+            <div className="search-container">
+
+                <input
+
+                    type="text"
+
+                    placeholder="Search by name or email..."
+
+                    value={searchTerm}
+
+                    onChange={(e) => setSearchTerm(e.target.value)}
+
+                />
+
+            </div>
 
             <p>
 
@@ -100,7 +135,7 @@ function UserManagement() {
 
         {
 
-            users.map((user) => (
+            filteredUsers.map((user) => (
 
                 <tr key={user._id}>
 
