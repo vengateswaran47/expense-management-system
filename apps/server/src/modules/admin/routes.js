@@ -6,6 +6,7 @@ const {
     updateRole,
     updateStatus,
     dashboard,
+    create,
 } = require("./controller");
 
 const authenticate = require("../../middlewares/auth.middleware");
@@ -24,6 +25,12 @@ router.get(
     authenticate,
     authorize("Admin"),
     getAll
+);
+router.post(
+    "/users",
+    authenticate,
+    authorize("Admin"),
+    create
 );
 
 router.get(
