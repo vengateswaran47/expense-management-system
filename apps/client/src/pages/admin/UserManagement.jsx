@@ -207,6 +207,45 @@ const handleRoleChange = async (userId, role) => {
     }
 
 };
+const handleCreateUser = async () => {
+
+    try {
+
+        await createUser(newUser);
+
+        alert("User created successfully.");
+
+        const response = await getUsers();
+
+        setUsers(response.data);
+
+        setNewUser({
+
+            fullName: "",
+
+            email: "",
+
+            password: "",
+
+            role: "Employee",
+
+        });
+
+        setShowCreateForm(false);
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to create user."
+
+        );
+
+    }
+
+};
 
     if (loading) {
 
@@ -479,7 +518,13 @@ const handleRoleChange = async (userId, role) => {
 
                             <div className="create-user-buttons">
 
-                                <button>
+                                <button
+
+                                    type="button"
+
+                                    onClick={handleCreateUser}
+
+                                >
 
                                     Create User
 
