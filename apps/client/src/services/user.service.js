@@ -76,3 +76,26 @@ export const createUser = async (userData) => {
     return response.data;
 
 };
+export const resetUserPassword = async (
+
+    userId,
+
+    password
+
+) => {
+
+    const response = await api.patch(
+
+        `/admin/users/${userId}/reset-password`,
+
+        {
+
+            password,
+
+        }
+
+    );
+
+    return response.data;
+
+};
