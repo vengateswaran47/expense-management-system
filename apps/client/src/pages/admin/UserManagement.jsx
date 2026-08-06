@@ -31,6 +31,7 @@ function UserManagement() {
 
     const [error, setError] = useState("");
     const [showCreateForm, setShowCreateForm] = useState(false);
+    const [creatingUser, setCreatingUser] = useState(false);
 
 const [newUser, setNewUser] = useState({
 
@@ -211,6 +212,8 @@ const handleCreateUser = async () => {
 
     try {
 
+        setCreatingUser(true);
+
         await createUser(newUser);
 
         alert("User created successfully.");
@@ -243,21 +246,13 @@ const handleCreateUser = async () => {
 
         );
 
+    } finally {
+
+        setCreatingUser(false);
+
     }
 
 };
-
-    if (loading) {
-
-        return <h2>Loading Users...</h2>;
-
-    }
-
-    if (error) {
-
-        return <h2>{error}</h2>;
-
-    }
 
     return (
 
@@ -524,15 +519,26 @@ const handleCreateUser = async () => {
 
                                     onClick={handleCreateUser}
 
+                                    disabled={creatingUser}
+
                                 >
 
-                                    Create User
+                                    {
+
+                                        creatingUser
+
+                                            ? "Creating..."
+
+                                            : "Create User"
+
+                                    }
 
                                 </button>
-
                                 <button
 
                                     type="button"
+
+                                    disabled={creatingUser}
 
                                     onClick={() =>
 
