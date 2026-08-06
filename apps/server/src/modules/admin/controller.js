@@ -6,12 +6,14 @@ const {
     updateUserStatus,
     getDashboardStats,
     createUser,
+    resetUserPassword,
 } = require("./service");
 
 const {
     updateUserRoleSchema,
     updateUserStatusSchema,
     createUserSchema,
+    resetPasswordSchema,
 } = require("./validation");
 
 const getAll = async (req, res, next) => {
@@ -160,6 +162,71 @@ const create = async (req, res, next) => {
     }
 
 };
+const resetPassword = async (
+
+    req,
+
+    res,
+
+    next
+
+) => {
+
+    try {
+
+        const { error } =
+
+            resetPasswordSchema.validate(
+
+                req.body
+
+            );
+
+        if (error) {
+
+            return res.status(400).json(
+
+                new ApiResponse(
+
+                    false,
+
+                    error.details[0].message
+
+                )
+
+            );
+
+        }
+
+        await resetUserPassword(
+
+            req.params.userId,
+
+            req.body.password
+
+        );
+
+        res.status(200).json(
+
+            new ApiResponse(
+
+                true,
+
+                "Password reset successfully",
+
+                null
+
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
 module.exports = {
 
     getAll,
@@ -173,5 +240,7 @@ module.exports = {
     dashboard,
 
     create,
+
+    resetPassword,
 
 };
