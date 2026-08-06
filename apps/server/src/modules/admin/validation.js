@@ -9,8 +9,37 @@ const updateUserRoleSchema = Joi.object({
 const updateUserStatusSchema = Joi.object({
     isActive: Joi.boolean().required(),
 });
+const createUserSchema = Joi.object({
+
+    fullName: Joi.string()
+        .trim()
+        .required(),
+
+    email: Joi.string()
+        .email()
+        .required(),
+
+    password: Joi.string()
+        .min(6)
+        .required(),
+
+    role: Joi.string()
+        .valid(
+            "Employee",
+            "Manager",
+            "Finance",
+            "Admin"
+        )
+        .required(),
+
+});
 
 module.exports = {
+
     updateUserRoleSchema,
+
     updateUserStatusSchema,
+
+    createUserSchema,
+
 };

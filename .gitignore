@@ -21,3 +21,5 @@ coverage/
 # OS Files
 .DS_Store
 Thumbs.db
+
+apps/server/uploads/

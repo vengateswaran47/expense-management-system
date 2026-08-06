@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 
-import { getCategories } from "../../services/category.service";
+import {
+
+    getCategories,
+
+    createCategory,
+
+} from "../../services/category.service";
 
 import "./AdminCategories.css";
 
@@ -11,38 +17,78 @@ function AdminCategories() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const [name, setName] = useState("");
 
-    useEffect(() => {
+const [description, setDescription] = useState("");
 
-        const fetchCategories = async () => {
+const [showForm, setShowForm] = useState(false);
+const fetchCategories = async () => {
 
-            try {
+    try {
 
-                const response = await getCategories();
+        const response = await getCategories();
 
-                setCategories(response.data);
+        setCategories(response.data);
 
-            } catch (error) {
+    } catch (error) {
 
-                setError(
+        setError(
 
-                    error.response?.data?.message ||
+            error.response?.data?.message ||
 
-                    "Failed to load categories."
+            "Failed to load categories."
 
-                );
+        );
 
-            } finally {
+    } finally {
 
-                setLoading(false);
+        setLoading(false);
 
-            }
+    }
 
-        };
+};
+const handleCreateCategory = async (e) => {
 
-        fetchCategories();
+    e.preventDefault();
 
-    }, []);
+    try {
+
+        await createCategory({
+
+            name,
+
+            description,
+
+        });
+
+        setName("");
+
+        setDescription("");
+
+        setShowForm(false);
+
+        await fetchCategories();
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to create category."
+
+        );
+
+    }
+
+};
+
+useEffect(() => {
+
+    fetchCategories();
+
+}, []);
+
 
     if (loading) {
 
@@ -71,6 +117,90 @@ function AdminCategories() {
                 Total Categories : {categories.length}
 
             </p>
+
+            <div className="category-header">
+
+                <button
+
+                    className="add-category-btn"
+
+                    onClick={() =>
+
+                        setShowForm(!showForm)
+
+                    }
+
+                >
+
+                    {
+
+                        showForm
+
+                            ? "Cancel"
+
+                            : "Add Category"
+
+                    }
+
+                </button>
+
+            </div>
+
+            {
+
+                showForm && (
+
+                    <form
+
+                        className="category-form"
+
+                        onSubmit={handleCreateCategory}
+
+                    >
+
+                        <input
+
+                            type="text"
+
+                            placeholder="Category Name"
+
+                            value={name}
+
+                            onChange={(e) =>
+
+                                setName(e.target.value)
+
+                            }
+
+                            required
+
+                        />
+
+                        <textarea
+
+                            placeholder="Category Description"
+
+                            value={description}
+
+                            onChange={(e) =>
+
+                                setDescription(e.target.value)
+
+                            }
+
+                        />
+
+                        <button type="submit">
+
+                            Save Category
+
+                        </button>
+
+                    </form>
+
+                )
+
+            }
 
             <table className="category-table">
 

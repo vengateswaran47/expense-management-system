@@ -85,6 +85,51 @@ const getDashboardStats = async () => {
         reimbursedExpenses,
     };
 };
+const createUser = async (userData) => {
+
+    const existingUser = await User.findOne({
+
+        email: userData.email,
+
+    });
+
+    if (existingUser) {
+
+        throw new Error("Email already exists.");
+
+    }
+
+    const user = await User.create({
+
+        fullName: userData.fullName,
+
+        email: userData.email,
+
+        password: userData.password,
+
+        role: userData.role,
+
+        isActive: true,
+
+    });
+
+    return {
+
+        _id: user._id,
+
+        fullName: user.fullName,
+
+        email: user.email,
+
+        role: user.role,
+
+        isActive: user.isActive,
+
+        createdAt: user.createdAt,
+
+    };
+
+};
 
 module.exports = {
     getAllUsers,
@@ -92,4 +137,5 @@ module.exports = {
     updateUserRole,
     updateUserStatus,
     getDashboardStats,
+    createUser,
 };
