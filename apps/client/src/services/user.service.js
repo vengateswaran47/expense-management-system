@@ -18,3 +18,18 @@ export const getUserById = async (userId) => {
     return response.data;
 
 };
+export const activateUser = async (userId) => {
+
+    const response = await api.patch(
+
+        `/admin/users/${userId}/status`,
+
+        {
+            isActive: true,
+        }
+
+    );
+
+    return response.data;
+
+};

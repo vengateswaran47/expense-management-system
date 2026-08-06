@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { getUsers } from "../../services/user.service";
+import {
+
+    getUsers,
+
+    activateUser,
+
+} from "../../services/user.service";
 
 import "./UserManagement.css";
 
@@ -104,6 +110,29 @@ const paginatedUsers = filteredUsers.slice(
     startIndex + USERS_PER_PAGE
 
 );
+const handleActivate = async (userId) => {
+
+    try {
+
+        await activateUser(userId);
+
+        const response = await getUsers();
+
+        setUsers(response.data);
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to activate user."
+
+        );
+
+    }
+
+};
 
     if (loading) {
 
@@ -332,11 +361,39 @@ const paginatedUsers = filteredUsers.slice(
 
                         <Link to={`/admin/users/${user._id}`}>
 
+                            <div className="action-buttons">
+
                             <button>
 
                                 View
 
                             </button>
+
+                            {
+
+                                !user.isActive && (
+
+                                    <button
+
+                                        className="activate-btn"
+
+                                        onClick={() =>
+
+                                            handleActivate(user._id)
+
+                                        }
+
+                                    >
+
+                                        Activate
+
+                                    </button>
+
+                                )
+
+                            }
+
+                        </div>
 
                         </Link>
 
