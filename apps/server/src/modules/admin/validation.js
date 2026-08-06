@@ -33,6 +33,15 @@ const createUserSchema = Joi.object({
         .required(),
 
 });
+const resetPasswordSchema = Joi.object({
+
+    password: Joi.string()
+
+        .min(6)
+
+        .required(),
+
+});
 
 module.exports = {
 
@@ -41,5 +50,7 @@ module.exports = {
     updateUserStatusSchema,
 
     createUserSchema,
+
+    resetPasswordSchema,
 
 };
