@@ -75,7 +75,7 @@ function Sidebar() {
                             Users
                         </NavLink>
 
-                        <NavLink to="/categories">
+                        <NavLink to="/admin/categories">
                             Categories
                         </NavLink>
                         <NavLink to="/admin/users">

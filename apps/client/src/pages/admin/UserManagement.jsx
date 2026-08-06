@@ -9,6 +9,8 @@ import {
 
     deactivateUser,
 
+    updateUserRole,
+
 } from "../../services/user.service";
 
 import "./UserManagement.css";
@@ -26,6 +28,9 @@ function UserManagement() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const currentUser = JSON.parse(
+    localStorage.getItem("loggedInUser")
+);
 
     useEffect(() => {
 
@@ -152,6 +157,35 @@ const handleDeactivate = async (userId) => {
             error.response?.data?.message ||
 
             "Failed to deactivate user."
+
+        );
+
+    }
+
+};
+const handleRoleChange = async (userId, role) => {
+
+    try {
+
+        await updateUserRole(
+
+            userId,
+
+            role
+
+        );
+
+        const response = await getUsers();
+
+        setUsers(response.data);
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to update role."
 
         );
 
@@ -354,7 +388,66 @@ const handleDeactivate = async (userId) => {
 
                     <td>{user.email}</td>
 
-                    <td>{user.role}</td>
+<td>
+
+    {
+
+        currentUser.id === user._id ? (
+
+            <span className="current-admin-role">
+
+                {user.role}
+
+            </span>
+
+        ) : (
+
+            <select
+
+                value={user.role}
+
+                onChange={(e) =>
+
+                    handleRoleChange(
+                        user._id,
+                        e.target.value
+                    )
+
+                }
+
+            >
+
+                <option value="Employee">
+
+                    Employee
+
+                </option>
+
+                <option value="Manager">
+
+                    Manager
+
+                </option>
+
+                <option value="Finance">
+
+                    Finance
+
+                </option>
+
+                <option value="Admin">
+
+                    Admin
+
+                </option>
+
+            </select>
+
+        )
+
+    }
+
+</td>
 
                     <td>
 
@@ -381,65 +474,65 @@ const handleDeactivate = async (userId) => {
                         }
 
                     </td>
+<td>
 
-                    <td>
+    <div className="action-buttons">
 
-                        <Link to={`/admin/users/${user._id}`}>
+        <Link to={`/admin/users/${user._id}`}>
 
-                            <div className="action-buttons">
+            <button>
 
-                            <button>
+                View
 
-                                View
+            </button>
 
-                            </button>
+        </Link>
 
-                            {
+        {
 
-                                user.isActive ? (
+            currentUser.id!== user._id && (
 
-                                    <button
+                user.isActive ? (
 
-                                        className="deactivate-btn"
+                    <button
 
-                                        onClick={() =>
+                        className="deactivate-btn"
 
-                                            handleDeactivate(user._id)
+                        onClick={() =>
+                            handleDeactivate(user._id)
+                        }
 
-                                        }
+                    >
 
-                                    >
+                        Deactivate
 
-                                        Deactivate
+                    </button>
 
-                                    </button>
+                ) : (
 
-                                ) : (
+                    <button
 
-                                    <button
+                        className="activate-btn"
 
-                                        className="activate-btn"
+                        onClick={() =>
+                            handleActivate(user._id)
+                        }
 
-                                        onClick={() =>
+                    >
 
-                                            handleActivate(user._id)
+                        Activate
 
-                                        }
+                    </button>
 
-                                    >
+                )
 
-                                        Activate
+            )
 
-                                    </button>
+        }
 
-                                )
+    </div>
 
-                            }
-
-                        </div>
-                        </Link>
-
-                    </td>
+</td>
 
                 </tr>
 

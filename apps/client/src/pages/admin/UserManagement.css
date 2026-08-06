@@ -229,3 +229,23 @@
     background:#b91c1c !important;
 
 }
+/* .users-table select{
+
+    padding:8px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:6px;
+
+    background:white;
+
+    cursor:pointer;
+
+}  */
+  .current-admin-role{
+
+    font-weight:600;
+
+    color:#2563eb;
+
+}
