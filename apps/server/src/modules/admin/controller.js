@@ -5,11 +5,13 @@ const {
     updateUserRole,
     updateUserStatus,
     getDashboardStats,
+    createUser,
 } = require("./service");
 
 const {
     updateUserRoleSchema,
     updateUserStatusSchema,
+    createUserSchema,
 } = require("./validation");
 
 const getAll = async (req, res, next) => {
@@ -113,10 +115,63 @@ const dashboard = async (req, res, next) => {
         next(error);
     }
 };
+const create = async (req, res, next) => {
+
+    try {
+
+        const { error } = createUserSchema.validate(req.body);
+
+        if (error) {
+
+            return res.status(400).json(
+
+                new ApiResponse(
+
+                    false,
+
+                    error.details[0].message
+
+                )
+
+            );
+
+        }
+
+        const user = await createUser(req.body);
+
+        res.status(201).json(
+
+            new ApiResponse(
+
+                true,
+
+                "User created successfully",
+
+                user
+
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
 module.exports = {
+
     getAll,
+
     getById,
+
     updateRole,
+
     updateStatus,
+
     dashboard,
+
+    create,
+
 };
