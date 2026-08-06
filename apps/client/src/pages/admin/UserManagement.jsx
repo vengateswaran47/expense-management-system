@@ -11,7 +11,7 @@ import {
 
     updateUserRole,
 
-    createUser,
+    resetUserPassword,
 
 } from "../../services/user.service";
 
@@ -32,6 +32,11 @@ function UserManagement() {
     const [error, setError] = useState("");
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [creatingUser, setCreatingUser] = useState(false);
+    const [showResetPasswordForm, setShowResetPasswordForm] = useState(false);
+
+    const [selectedUserId, setSelectedUserId] = useState("");
+
+    const [newPassword, setNewPassword] = useState("");
 
 const [newUser, setNewUser] = useState({
 
@@ -251,6 +256,24 @@ const handleCreateUser = async () => {
         setCreatingUser(false);
 
     }
+
+};
+const openResetPasswordForm = (userId) => {
+
+    setSelectedUserId(userId);
+
+    setNewPassword("");
+
+    setShowResetPasswordForm(true);
+
+};   
+const closeResetPasswordForm = () => {
+
+    setSelectedUserId("");
+
+    setNewPassword("");
+
+    setShowResetPasswordForm(false);
 
 };
 
@@ -723,6 +746,19 @@ const handleCreateUser = async () => {
                 View
 
             </button>
+            <button
+
+                onClick={() =>
+
+                    openResetPasswordForm(user._id)
+
+                }
+
+            >
+
+                Reset Password
+
+            </button>
 
         </Link>
 
@@ -866,6 +902,59 @@ const handleCreateUser = async () => {
     </button>
 
 </div>
+                {
+                    showResetPasswordForm && (
+
+                        <div className="create-user-form">
+
+                            <h2>
+
+                                Reset Password
+
+                            </h2>
+
+                            <input
+
+                                type="password"
+
+                                placeholder="New Password"
+
+                                value={newPassword}
+
+                                onChange={(e) =>
+
+                                    setNewPassword(e.target.value)
+
+                                }
+
+                            />
+
+                            <div className="form-buttons">
+
+                                <button>
+
+                                    Reset Password
+
+                                </button>
+
+                                <button
+
+                                    type="button"
+
+                                    onClick={closeResetPasswordForm}
+
+                                >
+
+                                    Cancel
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    )
+                }
 
         </div>
 
