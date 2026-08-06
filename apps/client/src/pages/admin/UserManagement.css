@@ -97,19 +97,23 @@
     background:#1d4ed8;
 
 }
-.search-container{
+.filter-container{
+
+    display:flex;
+
+    gap:15px;
 
     margin:20px 0;
 
+    flex-wrap:wrap;
+
 }
 
-.search-container input{
+.filter-container input,
 
-    width:350px;
+.filter-container select{
 
-    max-width:100%;
-
-    padding:10px 15px;
+    padding:10px 14px;
 
     border:1px solid #d1d5db;
 
@@ -121,7 +125,21 @@
 
 }
 
-.search-container input:focus{
+.filter-container input{
+
+    width:300px;
+
+}
+
+.filter-container select{
+
+    min-width:170px;
+
+}
+
+.filter-container input:focus,
+
+.filter-container select:focus{
 
     border-color:#2563eb;
 

@@ -8,6 +8,8 @@ function UserManagement() {
 
     const [users, setUsers] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
+    const [roleFilter, setRoleFilter] = useState("All");
+    const [statusFilter, setStatusFilter] = useState("All");
 
     const [loading, setLoading] = useState(true);
 
@@ -48,17 +50,35 @@ function UserManagement() {
 
     const keyword = searchTerm.trim().toLowerCase();
 
-    if (keyword === "") {
+    const matchesSearch =
 
-        return true;
-
-    }
-
-    return (
+        keyword === "" ||
 
         user.fullName.toLowerCase().includes(keyword) ||
 
-        user.email.toLowerCase().includes(keyword)
+        user.email.toLowerCase().includes(keyword);
+
+    const matchesRole =
+
+        roleFilter === "All" ||
+
+        user.role === roleFilter;
+
+    const matchesStatus =
+
+        statusFilter === "All" ||
+
+        (statusFilter === "Active" && user.isActive) ||
+
+        (statusFilter === "Inactive" && !user.isActive);
+
+    return (
+
+        matchesSearch &&
+
+        matchesRole &&
+
+        matchesStatus
 
     );
 
@@ -85,7 +105,7 @@ function UserManagement() {
                 User Management
 
             </h1>
-            <div className="search-container">
+            <div className="filter-container">
 
                 <input
 
@@ -98,6 +118,82 @@ function UserManagement() {
                     onChange={(e) => setSearchTerm(e.target.value)}
 
                 />
+
+                <select
+
+                    value={roleFilter}
+
+                    onChange={(e) =>
+
+                        setRoleFilter(e.target.value)
+
+                    }
+
+                >
+
+                    <option value="All">
+
+                        All Roles
+
+                    </option>
+
+                    <option value="Employee">
+
+                        Employee
+
+                    </option>
+
+                    <option value="Manager">
+
+                        Manager
+
+                    </option>
+
+                    <option value="Finance">
+
+                        Finance
+
+                    </option>
+
+                    <option value="Admin">
+
+                        Admin
+
+                    </option>
+
+                </select>
+
+                <select
+
+                    value={statusFilter}
+
+                    onChange={(e) =>
+
+                        setStatusFilter(e.target.value)
+
+                    }
+
+                >
+
+                    <option value="All">
+
+                        All Status
+
+                    </option>
+
+                    <option value="Active">
+
+                        Active
+
+                    </option>
+
+                    <option value="Inactive">
+
+                        Inactive
+
+                    </option>
+
+                </select>
 
             </div>
 
