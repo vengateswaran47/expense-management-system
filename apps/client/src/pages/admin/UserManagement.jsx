@@ -2,17 +2,12 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 import {
-
     getUsers,
-
     activateUser,
-
     deactivateUser,
-
     updateUserRole,
-
+    createUser,
     resetUserPassword,
-
 } from "../../services/user.service";
 
 import "./UserManagement.css";
@@ -260,13 +255,15 @@ const handleCreateUser = async () => {
 };
 const openResetPasswordForm = (userId) => {
 
+    console.log("Clicked", userId);
+
     setSelectedUserId(userId);
 
     setNewPassword("");
 
     setShowResetPasswordForm(true);
 
-};   
+};
 const closeResetPasswordForm = () => {
 
     setSelectedUserId("");
@@ -276,7 +273,62 @@ const closeResetPasswordForm = () => {
     setShowResetPasswordForm(false);
 
 };
+const handleResetPassword = async () => {
 
+    if (!newPassword.trim()) {
+
+        alert("Password is required.");
+
+        return;
+
+    }
+
+    if (newPassword.length < 6) {
+
+        alert("Password must be at least 6 characters.");
+
+        return;
+
+    }
+
+    try {
+
+        await resetUserPassword(
+
+            selectedUserId,
+
+            newPassword
+
+        );
+
+        alert("Password reset successfully.");
+
+        closeResetPasswordForm();
+
+    } catch (error) {
+
+        alert(
+
+            error.response?.data?.message ||
+
+            "Failed to reset password."
+
+        );
+
+    }
+
+};
+if (loading) {
+    return <h2>Loading Users...</h2>;
+}
+
+if (error) {
+    return <h2>{error}</h2>;
+}
+console.log(
+    "showResetPasswordForm =",
+    showResetPasswordForm
+);
     return (
 
         <div className="user-management">
@@ -746,21 +798,20 @@ const closeResetPasswordForm = () => {
                 View
 
             </button>
-            <button
-
-                onClick={() =>
-
-                    openResetPasswordForm(user._id)
-
-                }
-
-            >
-
-                Reset Password
-
-            </button>
+            
 
         </Link>
+        <button
+
+            type="button"
+
+            onClick={() => openResetPasswordForm(user._id)}
+
+        >
+
+            Reset Password
+
+        </button>
 
         {
 
@@ -931,7 +982,13 @@ const closeResetPasswordForm = () => {
 
                             <div className="form-buttons">
 
-                                <button>
+                                <button
+
+                                    type="button"
+
+                                    onClick={handleResetPassword}
+
+                                >
 
                                     Reset Password
 
