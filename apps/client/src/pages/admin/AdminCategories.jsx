@@ -4,6 +4,7 @@ import {
     getCategories,
     createCategory,
     updateCategory,
+    deleteCategory,
 } from "../../services/category.service";
 
 import "./AdminCategories.css";
@@ -103,6 +104,34 @@ useEffect(() => {
     fetchCategories();
 
 }, []);
+const handleDeleteClick = async (categoryId) => {
+
+    const confirmed = window.confirm(
+        "Are you sure you want to delete this category?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        await deleteCategory(categoryId);
+
+        alert("Category deleted successfully.");
+
+        await fetchCategories();
+
+    } catch (error) {
+
+        alert(
+            error.response?.data?.message ||
+            "Failed to delete category."
+        );
+
+    }
+
+};
 
 
     if (loading) {
@@ -277,17 +306,25 @@ useEffect(() => {
 
                                 </td>
 
-                                <td>
+                               <td>
 
-                                    <button
-                                        onClick={() =>
-                                            handleEditClick(category)
-                                        }
-                                    >
-                                        Edit
-                                    </button>
+                                <button
+                                    onClick={() =>
+                                        handleEditClick(category)
+                                    }
+                                >
+                                    Edit
+                                </button>
 
-                                </td>
+                                <button
+                                    onClick={() =>
+                                        handleDeleteClick(category._id)
+                                    }
+                                >
+                                    Delete
+                                </button>
+
+                            </td>
 
                             </tr>
 
