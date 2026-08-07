@@ -23,11 +23,15 @@ const [search, setSearch] = useState("");
 
 const [showForm, setShowForm] = useState(false);
 const [editingCategoryId, setEditingCategoryId] = useState(null);
+const [statusFilter, setStatusFilter] = useState("active");
 const fetchCategories = async () => {
 
     try {
 
-        const response = await getCategories(search);
+        const response = await getCategories(
+            search,
+            statusFilter
+        );
 
         setCategories(response.data);
 
@@ -104,7 +108,7 @@ useEffect(() => {
 
     fetchCategories();
 
-}, [search]);
+}, [search, statusFilter]);
 const handleDeleteClick = async (categoryId) => {
 
     const confirmed = window.confirm(
@@ -266,6 +270,30 @@ const handleDeleteClick = async (categoryId) => {
                 />
 
             </div>
+                    <div className="category-filters">
+
+            <select
+                value={statusFilter}
+                onChange={(e) =>
+                    setStatusFilter(e.target.value)
+                }
+            >
+
+                <option value="active">
+                    Active
+                </option>
+
+                <option value="inactive">
+                    Inactive
+                </option>
+
+                <option value="all">
+                    All
+                </option>
+
+            </select>
+
+        </div>
 
             <table className="category-table">
 

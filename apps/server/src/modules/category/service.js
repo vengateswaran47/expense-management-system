@@ -15,11 +15,22 @@ const createCategory = async (categoryData) => {
     return category;
 };
 
-const getAllCategories = async (search = "") => {
+const getAllCategories = async (
+    search = "",
+    status = "active"
+) => {
 
-    const query = {
-        isActive: true,
-    };
+    const query = {};
+
+    if (status === "active") {
+
+        query.isActive = true;
+
+    } else if (status === "inactive") {
+
+        query.isActive = false;
+
+    }
 
     if (search.trim()) {
 
@@ -43,10 +54,8 @@ const getAllCategories = async (search = "") => {
 
     }
 
-    const categories = await Category.find(query)
+    return await Category.find(query)
         .sort({ name: 1 });
-
-    return categories;
 
 };
 
