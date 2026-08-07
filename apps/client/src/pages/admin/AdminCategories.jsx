@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 
 import {
-
     getCategories,
-
     createCategory,
-
+    updateCategory,
 } from "../../services/category.service";
 
 import "./AdminCategories.css";
@@ -22,6 +20,7 @@ function AdminCategories() {
 const [description, setDescription] = useState("");
 
 const [showForm, setShowForm] = useState(false);
+const [editingCategoryId, setEditingCategoryId] = useState(null);
 const fetchCategories = async () => {
 
     try {
@@ -48,22 +47,34 @@ const fetchCategories = async () => {
 
 };
 const handleCreateCategory = async (e) => {
-
     e.preventDefault();
 
     try {
 
-        await createCategory({
+        if (editingCategoryId) {
 
-            name,
+            await updateCategory(editingCategoryId, {
+                name,
+                description,
+            });
 
-            description,
+            alert("Category updated successfully.");
 
-        });
+        } else {
+
+            await createCategory({
+                name,
+                description,
+            });
+
+            alert("Category created successfully.");
+        }
 
         setName("");
 
         setDescription("");
+
+        setEditingCategoryId(null);
 
         setShowForm(false);
 
@@ -72,15 +83,19 @@ const handleCreateCategory = async (e) => {
     } catch (error) {
 
         alert(
-
             error.response?.data?.message ||
-
-            "Failed to create category."
-
+            "Operation failed."
         );
-
     }
+};
+const handleEditClick = (category) => {
+    setEditingCategoryId(category._id);
 
+    setName(category.name);
+
+    setDescription(category.description || "");
+
+    setShowForm(true);
 };
 
 useEffect(() => {
@@ -124,11 +139,21 @@ useEffect(() => {
 
                     className="add-category-btn"
 
-                    onClick={() =>
+                    onClick={() => {
 
-                        setShowForm(!showForm)
+                        if (showForm) {
 
-                    }
+                            setEditingCategoryId(null);
+
+                            setName("");
+
+                            setDescription("");
+
+                        }
+
+                        setShowForm(!showForm);
+
+                    }}
 
                 >
 
@@ -190,10 +215,8 @@ useEffect(() => {
 
                         />
 
-                        <button type="submit">
-
-                            Save Category
-
+                       <button type="submit">
+                            {editingCategoryId ? "Update Category" : "Save Category"}
                         </button>
 
                     </form>
@@ -256,10 +279,12 @@ useEffect(() => {
 
                                 <td>
 
-                                    <button>
-
+                                    <button
+                                        onClick={() =>
+                                            handleEditClick(category)
+                                        }
+                                    >
                                         Edit
-
                                     </button>
 
                                 </td>

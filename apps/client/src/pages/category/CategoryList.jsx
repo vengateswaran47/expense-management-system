@@ -17,6 +17,7 @@ function CategoryList() {
     const [editingCategory, setEditingCategory] = useState(null);
 
     const [showEditModal, setShowEditModal] = useState(false);
+    
 
     const [editForm, setEditForm] = useState({
 
@@ -160,7 +161,63 @@ function CategoryList() {
 
             </table>
 
-        </div>
+                {
+                    showEditModal && (
+
+                        <div className="modal-overlay">
+
+                            <div className="edit-category-modal">
+
+                                <h2>Edit Category</h2>
+
+                                <input
+                                    type="text"
+                                    placeholder="Category Name"
+                                    value={editForm.name}
+                                    onChange={(e) =>
+                                        setEditForm({
+                                            ...editForm,
+                                            name: e.target.value,
+                                        })
+                                    }
+                                />
+
+                                <textarea
+                                    placeholder="Description"
+                                    value={editForm.description}
+                                    onChange={(e) =>
+                                        setEditForm({
+                                            ...editForm,
+                                            description: e.target.value,
+                                        })
+                                    }
+                                />
+
+                                <div className="modal-buttons">
+
+                                    <button
+                                        type="button"
+                                    >
+                                        Update
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={closeEditModal}
+                                    >
+                                        Cancel
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    )
+                }
+
+                </div>
 
     );
 

@@ -155,13 +155,15 @@ const resetUserPassword = async (
 
     }
 
-    user.password = await bcrypt.hash(
+    // user.password = await bcrypt.hash(
 
-        password,
+    //     password,
 
-        10
+    //     10
 
-    );
+    // );
+    user.password = password;
+
 
     await user.save();
 
