@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 
-import { getCategories } from "../../services/category.service";
+import {
+    getCategories,
+    updateCategory,
+} from "../../services/category.service";
 
 import "./CategoryList.css";
 
@@ -11,6 +14,17 @@ function CategoryList() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const [editingCategory, setEditingCategory] = useState(null);
+
+    const [showEditModal, setShowEditModal] = useState(false);
+
+    const [editForm, setEditForm] = useState({
+
+        name: "",
+
+        description: "",
+
+    });
 
     useEffect(() => {
 
@@ -40,6 +54,37 @@ function CategoryList() {
         fetchCategories();
 
     }, []);
+    const openEditModal = (category) => {
+
+        setEditingCategory(category);
+
+        setEditForm({
+
+            name: category.name,
+
+            description: category.description,
+
+        });
+
+        setShowEditModal(true);
+
+    };
+
+    const closeEditModal = () => {
+
+        setEditingCategory(null);
+
+        setShowEditModal(false);
+
+        setEditForm({
+
+            name: "",
+
+            description: "",
+
+        });
+
+    };
 
     if (loading) {
 
@@ -69,6 +114,8 @@ function CategoryList() {
 
                         <th>Description</th>
 
+                        <th>Actions</th>
+
                     </tr>
 
                 </thead>
@@ -84,6 +131,24 @@ function CategoryList() {
                                 <td>{category.name}</td>
 
                                 <td>{category.description}</td>
+
+                                <td>
+
+                                    <button
+
+                                        onClick={() =>
+
+                                            openEditModal(category)
+
+                                        }
+
+                                    >
+
+                                        Edit
+
+                                    </button>
+
+                                </td>
 
                             </tr>
 
