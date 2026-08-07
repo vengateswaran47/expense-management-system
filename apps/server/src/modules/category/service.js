@@ -17,7 +17,9 @@ const createCategory = async (categoryData) => {
 
 const getAllCategories = async (
     search = "",
-    status = "active"
+    status = "active",
+    page = 1,
+    limit = 10
 ) => {
 
     const query = {};
@@ -54,8 +56,19 @@ const getAllCategories = async (
 
     }
 
-    return await Category.find(query)
-        .sort({ name: 1 });
+    const skip = (page - 1) * limit;
+
+    const totalCategories = await Category.countDocuments(query);
+
+    const categories = await Category.find(query)
+        .sort({ name: 1 })
+        .skip(skip)
+        .limit(limit);
+
+    return {
+        categories,
+        totalCategories,
+    };
 
 };
 

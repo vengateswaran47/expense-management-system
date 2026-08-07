@@ -37,18 +37,22 @@ const create = async (req, res, next) => {
 
 const getAll = async (req, res, next) => {
     try {
-       const categories = await getAllCategories(
+        const page = Number(req.query.page) || 1;
+const limit = Number(req.query.limit) || 10;
+       const result = await getAllCategories(
     req.query.search || "",
-    req.query.status || "active"
+    req.query.status || "active",
+    page,
+    limit
 );
 
         res.status(200).json(
             new ApiResponse(
                 true,
                 "Categories fetched successfully",
-                categories
+                result
             )
-        );
+            );
     } catch (error) {
         next(error);
     }

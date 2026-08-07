@@ -24,16 +24,25 @@ const [search, setSearch] = useState("");
 const [showForm, setShowForm] = useState(false);
 const [editingCategoryId, setEditingCategoryId] = useState(null);
 const [statusFilter, setStatusFilter] = useState("active");
+const [page, setPage] = useState(1);
+
+const [limit, setLimit] = useState(10);
+
+const [totalCategories, setTotalCategories] = useState(0);
 const fetchCategories = async () => {
 
     try {
 
         const response = await getCategories(
             search,
-            statusFilter
+            statusFilter,
+            page,
+            limit
         );
 
-        setCategories(response.data);
+        setCategories(response.data.categories);
+
+        setTotalCategories(response.data.totalCategories);
 
     } catch (error) {
 
@@ -108,7 +117,12 @@ useEffect(() => {
 
     fetchCategories();
 
-}, [search, statusFilter]);
+}, [
+    search,
+    statusFilter,
+    page,
+    limit,
+]);
 const handleDeleteClick = async (categoryId) => {
 
     const confirmed = window.confirm(
@@ -258,42 +272,53 @@ const handleDeleteClick = async (categoryId) => {
                 )
 
             }
-            <div className="category-search">
+            <div className="category-toolbar">
 
                 <input
                     type="text"
-                    placeholder="Search categories..."
+                    placeholder="Search Categories..."
                     value={search}
-                    onChange={(e) =>
-                        setSearch(e.target.value)
-                    }
+                    onChange={(e) => {
+                        setSearch(e.target.value);
+                        setPage(1);
+                    }}
                 />
 
+                <select
+                    value={statusFilter}
+                    onChange={(e) => {
+                        setStatusFilter(e.target.value);
+                        setPage(1);
+                    }}
+                >
+                    <option value="active">Active</option>
+
+                    <option value="inactive">Inactive</option>
+
+                    <option value="all">All</option>
+
+                </select>
+
+                <select
+                    value={limit}
+                    onChange={(e) => {
+
+                        setLimit(Number(e.target.value));
+
+                        setPage(1);
+
+                    }}
+                >
+
+                    <option value={5}>5</option>
+
+                    <option value={10}>10</option>
+
+                    <option value={20}>20</option>
+
+                </select>
+
             </div>
-                    <div className="category-filters">
-
-            <select
-                value={statusFilter}
-                onChange={(e) =>
-                    setStatusFilter(e.target.value)
-                }
-            >
-
-                <option value="active">
-                    Active
-                </option>
-
-                <option value="inactive">
-                    Inactive
-                </option>
-
-                <option value="all">
-                    All
-                </option>
-
-            </select>
-
-        </div>
 
             <table className="category-table">
 
@@ -376,6 +401,27 @@ const handleDeleteClick = async (categoryId) => {
                 </tbody>
 
             </table>
+            <div className="pagination">
+
+                <button
+                    disabled={page === 1}
+                    onClick={() => setPage(page - 1)}
+                >
+                    Previous
+                </button>
+
+                <span>
+                    Page {page}
+                </span>
+
+                <button
+                    disabled={page * limit >= totalCategories}
+                    onClick={() => setPage(page + 1)}
+                >
+                    Next
+                </button>
+
+</div>
 
         </div>
 
