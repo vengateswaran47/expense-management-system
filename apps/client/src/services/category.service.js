@@ -1,8 +1,14 @@
 import api from "../api/axios";
 
-export const getCategories = async () => {
+export const getCategories = async (search = "") => {
 
-    const response = await api.get("/categories");
+    const response = await api.get("/categories", {
+
+        params: {
+            search,
+        },
+
+    });
 
     return response.data;
 

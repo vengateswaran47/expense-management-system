@@ -19,6 +19,7 @@ function AdminCategories() {
     const [name, setName] = useState("");
 
 const [description, setDescription] = useState("");
+const [search, setSearch] = useState("");
 
 const [showForm, setShowForm] = useState(false);
 const [editingCategoryId, setEditingCategoryId] = useState(null);
@@ -26,7 +27,7 @@ const fetchCategories = async () => {
 
     try {
 
-        const response = await getCategories();
+        const response = await getCategories(search);
 
         setCategories(response.data);
 
@@ -103,7 +104,7 @@ useEffect(() => {
 
     fetchCategories();
 
-}, []);
+}, [search]);
 const handleDeleteClick = async (categoryId) => {
 
     const confirmed = window.confirm(
@@ -253,6 +254,18 @@ const handleDeleteClick = async (categoryId) => {
                 )
 
             }
+            <div className="category-search">
+
+                <input
+                    type="text"
+                    placeholder="Search categories..."
+                    value={search}
+                    onChange={(e) =>
+                        setSearch(e.target.value)
+                    }
+                />
+
+            </div>
 
             <table className="category-table">
 

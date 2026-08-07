@@ -15,12 +15,39 @@ const createCategory = async (categoryData) => {
     return category;
 };
 
-const getAllCategories = async () => {
-    const categories = await Category.find({
+const getAllCategories = async (search = "") => {
+
+    const query = {
         isActive: true,
-    }).sort({ name: 1 });
+    };
+
+    if (search.trim()) {
+
+        query.$or = [
+
+            {
+                name: {
+                    $regex: search,
+                    $options: "i",
+                },
+            },
+
+            {
+                description: {
+                    $regex: search,
+                    $options: "i",
+                },
+            },
+
+        ];
+
+    }
+
+    const categories = await Category.find(query)
+        .sort({ name: 1 });
 
     return categories;
+
 };
 
 const updateCategory = async (categoryId, updateData) => {

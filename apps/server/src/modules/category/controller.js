@@ -37,7 +37,9 @@ const create = async (req, res, next) => {
 
 const getAll = async (req, res, next) => {
     try {
-        const categories = await getAllCategories();
+       const categories = await getAllCategories(
+    req.query.search || ""
+);
 
         res.status(200).json(
             new ApiResponse(
