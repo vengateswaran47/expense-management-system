@@ -124,7 +124,8 @@ const getAllExpensesHandler = async (req, res, next) => {
 
         const expenses = await getAllExpenses(
             req.query.search || "",
-            req.query.status || ""
+            req.query.status || "",
+            req.query.employeeId || ""
         );
         res.status(200).json(
 

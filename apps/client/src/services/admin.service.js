@@ -11,7 +11,8 @@ export const getAdminDashboard = async () => {
 };
 export const getAdminExpenses = async (
     search = "",
-    status = ""
+    status = "",
+    employeeId = ""
 ) => {
 
     const response = await api.get(
@@ -20,6 +21,7 @@ export const getAdminExpenses = async (
             params: {
                 search,
                 status,
+                employeeId,
             },
         }
     );

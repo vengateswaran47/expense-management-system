@@ -88,7 +88,8 @@ const getDashboardStats = async () => {
 };
 const getAllExpenses = async (
     search = "",
-    status = ""
+    status = "",
+    employeeId = ""
 ) => {
 
     const query = {};
@@ -118,6 +119,12 @@ const getAllExpenses = async (
     if (status.trim()) {
 
         query.status = status.trim();
+
+    }
+
+    if (employeeId.trim()) {
+
+        query.employee = employeeId.trim();
 
     }
 

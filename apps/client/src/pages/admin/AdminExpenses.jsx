@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { getAdminExpenses } from "../../services/admin.service";
 
 import StatusBadge from "../../components/StatusBadge";
+import { getUsers } from "../../services/user.service";
 
 import "./AdminExpenses.css";
 
@@ -15,6 +16,9 @@ function AdminExpenses() {
     const [error, setError] = useState("");
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("All");
+    const [employeeId, setEmployeeId] = useState("All");
+
+    const [employees, setEmployees] = useState([]);
 
     useEffect(() => {
 
@@ -23,9 +27,10 @@ function AdminExpenses() {
             try {
 
                 const response = await getAdminExpenses(
-                    search,
-                    status === "All" ? "" : status
-                );
+                search,
+                status === "All" ? "" : status,
+                employeeId === "All" ? "" : employeeId
+            );
 
                 setExpenses(response.data);
 
@@ -49,7 +54,35 @@ function AdminExpenses() {
 
         fetchExpenses();
 
-}, [search, status]);
+}, [search, status, employeeId]);
+useEffect(() => {
+
+    const fetchEmployees = async () => {
+
+        try {
+
+            const response = await getUsers();
+
+            const employeeUsers = response.data.filter(
+                (user) => user.role === "Employee"
+            );
+
+            setEmployees(employeeUsers);
+
+        } catch (error) {
+
+            console.error(
+                "Failed to load employees:",
+                error
+            );
+
+        }
+
+    };
+
+    fetchEmployees();
+
+}, []);
     if (loading) {
 
         return <h2>Loading Expenses...</h2>;
@@ -124,6 +157,35 @@ function AdminExpenses() {
                         <option value="Reimbursed">
                             Reimbursed
                         </option>
+
+                    </select>
+
+                </div>
+                <div className="expense-employee-filter">
+
+                    <select
+                        value={employeeId}
+                        onChange={(e) =>
+                            setEmployeeId(e.target.value)
+                        }
+                    >
+
+                        <option value="All">
+                            All Employees
+                        </option>
+
+                        {
+                            employees.map((employee) => (
+
+                                <option
+                                    key={employee._id}
+                                    value={employee._id}
+                                >
+                                    {employee.fullName}
+                                </option>
+
+                            ))
+                        }
 
                     </select>
 
