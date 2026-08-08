@@ -9,10 +9,17 @@ export const getAdminDashboard = async () => {
     return response.data;
 
 };
-export const getAdminExpenses = async () => {
+export const getAdminExpenses = async (
+    search = ""
+) => {
 
     const response = await api.get(
-        "/admin/expenses"
+        "/admin/expenses",
+        {
+            params: {
+                search,
+            },
+        }
     );
 
     return response.data;

@@ -13,6 +13,7 @@ function AdminExpenses() {
     const [loading, setLoading] = useState(true);
 
     const [error, setError] = useState("");
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
 
@@ -20,7 +21,9 @@ function AdminExpenses() {
 
             try {
 
-                const response = await getAdminExpenses();
+                const response = await getAdminExpenses(
+                    search
+                );
 
                 setExpenses(response.data);
 
@@ -44,8 +47,7 @@ function AdminExpenses() {
 
         fetchExpenses();
 
-    }, []);
-
+  }, [search]);
     if (loading) {
 
         return <h2>Loading Expenses...</h2>;
@@ -65,6 +67,16 @@ function AdminExpenses() {
             <h1>
                 Expense Management
             </h1>
+            <div className="expense-search">
+
+                <input
+                    type="text"
+                    placeholder="Search expenses..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
+
+            </div>
 
             <p>
                 Total Expenses : {expenses.length}

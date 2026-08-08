@@ -38,3 +38,30 @@
     background: #f8fafc;
 
 }
+.expense-search {
+
+    margin: 20px 0;
+
+}
+
+.expense-search input {
+
+    width: 350px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+}
+
+.expense-search input:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+}

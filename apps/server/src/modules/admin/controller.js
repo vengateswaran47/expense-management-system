@@ -122,7 +122,9 @@ const getAllExpensesHandler = async (req, res, next) => {
 
     try {
 
-        const expenses = await getAllExpenses();
+        const expenses = await getAllExpenses(
+            req.query.search || ""
+        );
 
         res.status(200).json(
 

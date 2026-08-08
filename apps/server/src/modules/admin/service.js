@@ -86,9 +86,33 @@ const getDashboardStats = async () => {
         reimbursedExpenses,
     };
 };
-const getAllExpenses = async () => {
+const getAllExpenses = async (search = "") => {
 
-    const expenses = await Expense.find()
+    const query = {};
+
+    if (search.trim()) {
+
+        query.$or = [
+
+            {
+                title: {
+                    $regex: search.trim(),
+                    $options: "i",
+                },
+            },
+
+            {
+                description: {
+                    $regex: search.trim(),
+                    $options: "i",
+                },
+            },
+
+        ];
+
+    }
+
+    const expenses = await Expense.find(query)
         .populate("employee", "fullName email")
         .populate("category", "name")
         .sort({ createdAt: -1 });
