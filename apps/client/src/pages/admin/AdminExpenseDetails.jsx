@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+
 import { useParams } from "react-router-dom";
 
-import { getAdminExpenseById } from "../../services/admin.service";
+import {
+    getAdminExpenseById,
+} from "../../services/admin.service";
 
 import StatusBadge from "../../components/StatusBadge";
 
@@ -24,7 +27,9 @@ function AdminExpenseDetails() {
             try {
 
                 const response =
-                    await getAdminExpenseById(expenseId);
+                    await getAdminExpenseById(
+                        expenseId
+                    );
 
                 setExpense(response.data);
 
@@ -61,6 +66,10 @@ function AdminExpenseDetails() {
         return <h2>{error}</h2>;
 
     }
+
+    const receiptUrl = expense.receipt
+        ? `http://localhost:5000/${expense.receipt.replace(/\\/g, "/")}`
+        : null;
 
     return (
 
@@ -152,6 +161,55 @@ function AdminExpenseDetails() {
                         <strong>Finance Comment:</strong>{" "}
                         {expense.financeComment || "N/A"}
                     </p>
+
+                </div>
+
+                <div className="expense-details-section">
+
+                    <h2>
+                        Receipt
+                    </h2>
+
+                    {
+                        receiptUrl ? (
+
+                            <div className="receipt-preview">
+
+                                {
+                                    /\.(jpg|jpeg|png)$/i.test(
+                                        expense.receipt
+                                    ) ? (
+
+                                        <img
+                                            src={receiptUrl}
+                                            alt="Expense Receipt"
+                                            className="receipt-image"
+                                        />
+
+                                    ) : (
+
+                                        <a
+                                            href={receiptUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="receipt-pdf-link"
+                                        >
+                                            Open Receipt PDF
+                                        </a>
+
+                                    )
+                                }
+
+                            </div>
+
+                        ) : (
+
+                            <p>
+                                No receipt uploaded.
+                            </p>
+
+                        )
+                    }
 
                 </div>
 

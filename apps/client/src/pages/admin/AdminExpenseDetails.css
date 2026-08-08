@@ -63,3 +63,56 @@
     gap: 8px;
 
 }
+.receipt-preview {
+
+    margin-top: 15px;
+
+}
+
+.receipt-image {
+
+    display: block;
+
+    max-width: 600px;
+
+    max-height: 600px;
+
+    width: auto;
+
+    height: auto;
+
+    object-fit: contain;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    background: #ffffff;
+
+}
+
+.receipt-pdf-link {
+
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+}
+
+.receipt-pdf-link:hover {
+
+    background: #1d4ed8;
+
+}
