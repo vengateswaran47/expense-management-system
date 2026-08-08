@@ -14,6 +14,7 @@ function AdminExpenses() {
 
     const [error, setError] = useState("");
     const [search, setSearch] = useState("");
+    const [status, setStatus] = useState("All");
 
     useEffect(() => {
 
@@ -22,7 +23,8 @@ function AdminExpenses() {
             try {
 
                 const response = await getAdminExpenses(
-                    search
+                    search,
+                    status === "All" ? "" : status
                 );
 
                 setExpenses(response.data);
@@ -47,7 +49,7 @@ function AdminExpenses() {
 
         fetchExpenses();
 
-  }, [search]);
+}, [search, status]);
     if (loading) {
 
         return <h2>Loading Expenses...</h2>;
@@ -67,14 +69,65 @@ function AdminExpenses() {
             <h1>
                 Expense Management
             </h1>
-            <div className="expense-search">
+            <div className="expense-filters">
 
-                <input
-                    type="text"
-                    placeholder="Search expenses..."
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
+                <div className="expense-search">
+
+                    <input
+                        type="text"
+                        placeholder="Search expenses..."
+                        value={search}
+                        onChange={(e) =>
+                            setSearch(e.target.value)
+                        }
+                    />
+
+                </div>
+
+                <div className="expense-status-filter">
+
+                    <select
+                        value={status}
+                        onChange={(e) =>
+                            setStatus(e.target.value)
+                        }
+                    >
+
+                        <option value="All">
+                            All Status
+                        </option>
+
+                        <option value="Draft">
+                            Draft
+                        </option>
+
+                        <option value="Submitted">
+                            Submitted
+                        </option>
+
+                        <option value="Manager Approved">
+                            Manager Approved
+                        </option>
+
+                        <option value="Manager Rejected">
+                            Manager Rejected
+                        </option>
+
+                        <option value="Finance Approved">
+                            Finance Approved
+                        </option>
+
+                        <option value="Finance Rejected">
+                            Finance Rejected
+                        </option>
+
+                        <option value="Reimbursed">
+                            Reimbursed
+                        </option>
+
+                    </select>
+
+                </div>
 
             </div>
 

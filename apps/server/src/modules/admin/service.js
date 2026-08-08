@@ -86,7 +86,10 @@ const getDashboardStats = async () => {
         reimbursedExpenses,
     };
 };
-const getAllExpenses = async (search = "") => {
+const getAllExpenses = async (
+    search = "",
+    status = ""
+) => {
 
     const query = {};
 
@@ -109,6 +112,12 @@ const getAllExpenses = async (search = "") => {
             },
 
         ];
+
+    }
+
+    if (status.trim()) {
+
+        query.status = status.trim();
 
     }
 

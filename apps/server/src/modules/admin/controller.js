@@ -123,9 +123,9 @@ const getAllExpensesHandler = async (req, res, next) => {
     try {
 
         const expenses = await getAllExpenses(
-            req.query.search || ""
+            req.query.search || "",
+            req.query.status || ""
         );
-
         res.status(200).json(
 
             new ApiResponse(
