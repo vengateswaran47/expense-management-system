@@ -9,3 +9,12 @@ export const getAdminDashboard = async () => {
     return response.data;
 
 };
+export const getAdminExpenses = async () => {
+
+    const response = await api.get(
+        "/admin/expenses"
+    );
+
+    return response.data;
+
+};

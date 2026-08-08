@@ -29,6 +29,7 @@ import AdminDashboard from "./pages/admin/AdminDashboard";
 import UserManagement from "./pages/admin/UserManagement";
 import UserDetails from "./pages/admin/UserDetails";
 import AdminCategories from "./pages/admin/AdminCategories";
+import AdminExpenses from "./pages/admin/AdminExpenses";
 
 function App(){
 
@@ -240,6 +241,16 @@ function App(){
                 element={
                     <ProtectedRoute allowedRoles={["Admin"]}>
                         <AdminCategories />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/admin/expenses"
+                element={
+                    <ProtectedRoute allowedRoles={["Admin"]}>
+                        <MainLayout>
+                            <AdminExpenses />
+                        </MainLayout>
                     </ProtectedRoute>
                 }
             />

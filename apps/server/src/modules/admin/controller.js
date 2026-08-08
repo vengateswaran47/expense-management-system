@@ -5,6 +5,7 @@ const {
     updateUserRole,
     updateUserStatus,
     getDashboardStats,
+    getAllExpenses,
     createUser,
     resetUserPassword,
 } = require("./service");
@@ -116,6 +117,33 @@ const dashboard = async (req, res, next) => {
     } catch (error) {
         next(error);
     }
+};
+const getAllExpensesHandler = async (req, res, next) => {
+
+    try {
+
+        const expenses = await getAllExpenses();
+
+        res.status(200).json(
+
+            new ApiResponse(
+
+                true,
+
+                "Expenses fetched successfully",
+
+                expenses
+
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
 };
 const create = async (req, res, next) => {
 
@@ -238,6 +266,8 @@ module.exports = {
     updateStatus,
 
     dashboard,
+
+    getAllExpensesHandler,
 
     create,
 

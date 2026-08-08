@@ -86,6 +86,16 @@ const getDashboardStats = async () => {
         reimbursedExpenses,
     };
 };
+const getAllExpenses = async () => {
+
+    const expenses = await Expense.find()
+        .populate("employee", "fullName email")
+        .populate("category", "name")
+        .sort({ createdAt: -1 });
+
+    return expenses;
+
+};
 const createUser = async (userData) => {
 
     const existingUser = await User.findOne({
@@ -177,6 +187,7 @@ module.exports = {
     updateUserRole,
     updateUserStatus,
     getDashboardStats,
+    getAllExpenses,
     createUser,
     resetUserPassword,
 };

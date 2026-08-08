@@ -1,0 +1,40 @@
+.admin-expenses {
+
+    padding: 20px;
+
+}
+
+.admin-expense-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+}
+
+.admin-expense-table th,
+.admin-expense-table td {
+
+    border: 1px solid #ddd;
+
+    padding: 12px;
+
+    text-align: left;
+
+}
+
+.admin-expense-table th {
+
+    background: #2563eb;
+
+    color: #fff;
+
+}
+
+.admin-expense-table tr:hover {
+
+    background: #f8fafc;
+
+}

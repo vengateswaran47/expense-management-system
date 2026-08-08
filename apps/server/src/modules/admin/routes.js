@@ -6,6 +6,7 @@ const {
     updateRole,
     updateStatus,
     dashboard,
+    getAllExpensesHandler,
     create,
     resetPassword,
 } = require("./controller");
@@ -20,6 +21,12 @@ router.get(
     authenticate,
     authorize("Admin"),
     dashboard
+);
+router.get(
+    "/expenses",
+    authenticate,
+    authorize("Admin"),
+    getAllExpensesHandler
 );
 router.get(
     "/users",
