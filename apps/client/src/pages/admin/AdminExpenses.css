@@ -125,3 +125,26 @@
     border-color: #2563eb;
 
 }
+.view-expense-btn {
+
+    display: inline-block;
+
+    padding: 8px 12px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+}
+
+.view-expense-btn:hover {
+
+    background: #1d4ed8;
+
+}

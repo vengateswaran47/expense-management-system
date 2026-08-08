@@ -136,6 +136,24 @@ const getAllExpenses = async (
     return expenses;
 
 };
+const getExpenseById = async (expenseId) => {
+
+    const expense = await Expense.findById(expenseId)
+        .populate("employee", "fullName email")
+        .populate("category", "name");
+
+    if (!expense) {
+
+        throw new AppError(
+            "Expense not found",
+            404
+        );
+
+    }
+
+    return expense;
+
+};
 const createUser = async (userData) => {
 
     const existingUser = await User.findOne({
@@ -230,4 +248,5 @@ module.exports = {
     getAllExpenses,
     createUser,
     resetUserPassword,
+    getExpenseById
 };

@@ -8,6 +8,8 @@ const {
     getAllExpenses,
     createUser,
     resetUserPassword,
+    getExpenseById
+    
 } = require("./service");
 
 const {
@@ -148,6 +150,31 @@ const getAllExpensesHandler = async (req, res, next) => {
     }
 
 };
+const getExpenseByIdHandler = async (req, res, next) => {
+
+    try {
+
+        const expense = await getExpenseById(
+            req.params.expenseId
+        );
+
+        res.status(200).json(
+
+            new ApiResponse(
+                true,
+                "Expense fetched successfully",
+                expense
+            )
+
+        );
+
+    } catch (error) {
+
+        next(error);
+
+    }
+
+};
 const create = async (req, res, next) => {
 
     try {
@@ -271,6 +298,7 @@ module.exports = {
     dashboard,
 
     getAllExpensesHandler,
+    getExpenseByIdHandler,
 
     create,
 

@@ -29,3 +29,14 @@ export const getAdminExpenses = async (
     return response.data;
 
 };
+export const getAdminExpenseById = async (
+    expenseId
+) => {
+
+    const response = await api.get(
+        `/admin/expenses/${expenseId}`
+    );
+
+    return response.data;
+
+};

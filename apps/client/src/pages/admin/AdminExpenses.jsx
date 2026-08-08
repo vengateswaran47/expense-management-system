@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { getAdminExpenses } from "../../services/admin.service";
 
@@ -214,6 +215,7 @@ useEffect(() => {
                         <th>Date</th>
 
                         <th>Status</th>
+                        <th>Action</th>
 
                     </tr>
 
@@ -266,6 +268,16 @@ useEffect(() => {
                                     <StatusBadge
                                         status={expense.status}
                                     />
+
+                                </td>
+                                <td>
+
+                                    <Link
+                                        to={`/admin/expenses/${expense._id}`}
+                                        className="view-expense-btn"
+                                    >
+                                        View Details
+                                    </Link>
 
                                 </td>
 

@@ -1,0 +1,65 @@
+.admin-expense-details {
+
+    padding: 30px;
+
+}
+
+.expense-details-card {
+
+    background: #ffffff;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    padding: 30px;
+
+    margin-top: 20px;
+
+}
+
+.expense-details-section {
+
+    padding-bottom: 25px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+}
+
+.expense-details-section:last-child {
+
+    border-bottom: none;
+
+    margin-bottom: 0;
+
+    padding-bottom: 0;
+
+}
+
+.expense-details-section h2 {
+
+    margin-bottom: 20px;
+
+    font-size: 20px;
+
+}
+
+.expense-details-section p {
+
+    margin-bottom: 14px;
+
+    font-size: 16px;
+
+}
+
+.expense-status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
