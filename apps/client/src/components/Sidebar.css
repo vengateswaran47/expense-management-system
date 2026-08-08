@@ -1,31 +1,91 @@
-.sidebar{
+.sidebar {
 
-    width:240px;
+    width: 240px;
 
-    background:#1e293b;
+    background: #1e293b;
 
-    min-height:calc(100vh - 70px);
+    min-height: calc(100vh - 70px);
 
-    display:flex;
+    display: flex;
 
-    flex-direction:column;
+    flex-direction: column;
 
-    padding:20px;
+    padding: 20px;
 
-    gap:20px;
-
-}
-
-.sidebar a{
-
-    color:white;
-
-    text-decoration:none;
+    gap: 20px;
 
 }
 
-.sidebar a.active{
 
-    font-weight:bold;
+/* Common alignment for all sidebar items */
+
+.sidebar a,
+.sidebar .logout-button {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: white;
+
+    text-decoration: none;
+
+    text-align: left;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    line-height: normal;
+
+}
+
+
+/* Navigation links */
+
+.sidebar a {
+
+    cursor: pointer;
+
+}
+
+
+/* Active navigation link */
+
+.sidebar a.active {
+
+    font-weight: bold;
+
+}
+
+
+/* Logout button */
+
+.sidebar .logout-button {
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+}
+
+
+/* Logout hover */
+
+.sidebar .logout-button:hover {
+
+    font-weight: bold;
 
 }

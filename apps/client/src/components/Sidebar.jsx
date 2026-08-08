@@ -1,14 +1,32 @@
-import { NavLink } from "react-router-dom";
+import {
+    NavLink,
+    useNavigate,
+} from "react-router-dom";
 
-import { getUser } from "../utils/auth";
+import {
+    getUser,
+    logout,
+} from "../utils/auth";
 
 import "./Sidebar.css";
 
 function Sidebar() {
 
+    const navigate = useNavigate();
+
     const user = getUser();
 
     const role = user?.role;
+
+    const handleLogout = () => {
+
+        logout();
+
+        navigate("/login", {
+            replace: true,
+        });
+
+    };
 
     return (
 
@@ -78,24 +96,29 @@ function Sidebar() {
                         <NavLink to="/admin/categories">
                             Categories
                         </NavLink>
+
                         <NavLink to="/admin/expenses">
-
                             Expense Management
-
                         </NavLink>
+
                         <NavLink to="/admin/users">
-
                             User Management
-
                         </NavLink>
                     </>
                 )
             }
+
             <NavLink to="/profile">
-
                 Profile
-
             </NavLink>
+
+            <button
+                type="button"
+                className="logout-button"
+                onClick={handleLogout}
+            >
+                Logout
+            </button>
 
         </aside>
 
