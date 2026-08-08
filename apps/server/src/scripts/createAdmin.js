@@ -8,10 +8,12 @@ const createAdmin = async () => {
     try {
 
         await connectDB();
+        const adminEmail = process.env.ADMIN_EMAIL;
+        const adminPassword = process.env.ADMIN_PASSWORD;
 
         const existingAdmin = await User.findOne({
 
-            email: "admin@company.com",
+            email: adminEmail,
 
         });
 
@@ -27,9 +29,8 @@ const createAdmin = async () => {
 
             fullName: "System Administrator",
 
-            email: "admin@company.com",
-
-            password: "Admin@123",
+            email: adminEmail,
+            password: adminPassword,
 
             role: "Admin",
 
